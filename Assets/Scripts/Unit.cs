@@ -1,9 +1,9 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Unit : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 4f;
+    [SerializeField] private float rotateSpeed = 20f;
     [SerializeField] private Vector3 targetPosition;
     private Animator animator;
 
@@ -33,6 +33,8 @@ public class Unit : MonoBehaviour
             Vector3 distance = (this.targetPosition - transform.position).normalized;
             transform.position += Time.deltaTime*moveSpeed*distance;
             animator.SetBool("IsWalking", true);
+
+            transform.forward = Vector3.Lerp(transform.forward,distance,Time.deltaTime*rotateSpeed);
         }
         else
         {

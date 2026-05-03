@@ -699,6 +699,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   moveSpeed: 4
+  rotateSpeed: 20
   targetPosition: {x: 0, y: 0, z: 0}
 --- !u!1001 &1937734268
 PrefabInstance:
