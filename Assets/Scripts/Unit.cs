@@ -5,10 +5,15 @@ public class Unit : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private Vector3 targetPosition;
+    private Animator animator;
 
+    void Awake()
+    {
+        animator = GetComponentInChildren<Animator>();
+    }
     void Update()
     {
-        
+        // Left mouse button
         if (Input.GetMouseButtonDown(0))
         {
             Move(MouseWorld.GetPosition());
@@ -27,10 +32,12 @@ public class Unit : MonoBehaviour
         {
             Vector3 distance = (this.targetPosition - transform.position).normalized;
             transform.position += Time.deltaTime*moveSpeed*distance;
+            animator.SetBool("IsWalking", true);
         }
         else
         {
             transform.position = targetPosition;
+            animator.SetBool("IsWalking", false);
             
         }
     }
