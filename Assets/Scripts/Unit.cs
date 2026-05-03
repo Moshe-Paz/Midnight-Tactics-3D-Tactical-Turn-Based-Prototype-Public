@@ -6,29 +6,12 @@ public class Unit : MonoBehaviour
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private Vector3 targetPosition;
 
-    private InputAction moveDebug;
-
-    void Awake()
-    {
-        moveDebug = InputSystem.actions.FindAction("MoveDebug");
-    }
-
-    void OnEnable()
-    {
-        moveDebug.Enable();
-    }
-
-    void OnDisable()
-    {
-        moveDebug.Disable();
-    }
-
     void Update()
     {
-        // .triggered == Input.GetKeyDown 
-        if (moveDebug.triggered)
+        
+        if (Input.GetMouseButtonDown(0))
         {
-            Move(new Vector3(3,0,4));
+            Move(MouseWorld.GetPosition());
         }
         HandleMovement();
     }
