@@ -1,7 +1,9 @@
+using System;
 using UnityEngine;
 
 public class UnitActionSystem : MonoBehaviour
 {
+    public event EventHandler OnSelectedUnitChanged;
     [SerializeField] Unit selectedUnit;
     [SerializeField] LayerMask unitLayerMask;
 
@@ -26,10 +28,20 @@ public class UnitActionSystem : MonoBehaviour
         {
             if (raycastHit.collider.TryGetComponent<Unit>(out Unit unit))
             {
-                selectedUnit = unit;
+                SetSelectedUnit(unit);
             }
         }
+    }
 
+    private void SetSelectedUnit(Unit unit)
+    {
+        selectedUnit = unit;
+        // check there is no null ( there is a supscribe to the event) if there is fire the event
+        OnSelectedUnitChanged?.Invoke(this,EventArgs.Empty);
+    }
 
+    public Unit GetSelectedUnit()
+    {
+        return selectedUnit;
     }
 }
