@@ -11,16 +11,16 @@ public class Unit : MonoBehaviour
     {
         animator = GetComponentInChildren<Animator>();
     }
+
+    void Start()
+    {
+        InitalizeUnitValue();
+    }
     void Update()
     {
-        // Left mouse button
-        if (Input.GetMouseButtonDown(0))
-        {
-            Move(MouseWorld.GetPosition());
-        }
         HandleMovement();
     }
-    private void Move(Vector3 targetPosition)
+    public void Move(Vector3 targetPosition)
     {
         this.targetPosition = targetPosition;
     }
@@ -42,5 +42,10 @@ public class Unit : MonoBehaviour
             animator.SetBool("IsWalking", false);
             
         }
+    }
+
+    private void InitalizeUnitValue()
+    {
+        targetPosition = transform.position;
     }
 }
