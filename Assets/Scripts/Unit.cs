@@ -5,6 +5,8 @@ public class Unit : MonoBehaviour
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private float rotateSpeed = 20f;
     [SerializeField] private Vector3 targetPosition;
+    [SerializeField] private GridPosition gridPosition;
+    private LevelGrid levelGrid;
     private Animator animator;
 
     void Awake()
@@ -40,12 +42,26 @@ public class Unit : MonoBehaviour
         {
             transform.position = targetPosition;
             animator.SetBool("IsWalking", false);
+
+            GridPosition newGridPosition = levelGrid.GetGridPosition(transform.position);
+            if(newGridPosition != gridPosition)
+            {
+            levelGrid.UnitMovedGridPosition(this,gridPosition,newGridPosition);
+            gridPosition = newGridPosition;
+            }
             
         }
+
+
     }
 
     private void InitalizeUnitValue()
     {
         targetPosition = transform.position;
+        levelGrid = LevelGrid.Instance;
+        gridPosition = levelGrid.GetGridPosition(transform.position);
+        levelGrid.AddUnitAtGridPosition(gridPosition,this);
     }
+
+    
 }
