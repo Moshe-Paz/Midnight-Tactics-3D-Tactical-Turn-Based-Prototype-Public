@@ -1,8 +1,8 @@
+using System;
 using UnityEngine;
 
 public class SpinAction : BaseAction
 {
-
     private float totalSpingAmount;
 
     void Update()
@@ -10,8 +10,9 @@ public class SpinAction : BaseAction
         if(!isActive) return;
         HandleSpin();
     }
-    public void Spin()
+    public void Spin(Action onActionComplete)
     {
+        this.onActionComplete = onActionComplete;
         isActive = true;
         totalSpingAmount = 0f;
     }
@@ -26,7 +27,8 @@ public class SpinAction : BaseAction
         if(totalSpingAmount > 360f)
         {
             // made one full spin
-            isActive = false;  
+            isActive = false;
+            onActionComplete();  
         }
     }
 }

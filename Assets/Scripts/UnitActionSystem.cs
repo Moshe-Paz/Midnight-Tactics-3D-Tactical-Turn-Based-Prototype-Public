@@ -8,6 +8,8 @@ public class UnitActionSystem : MonoBehaviour
     [SerializeField] Unit selectedUnit;
     [SerializeField] LayerMask unitLayerMask;
 
+    private bool isBusy;
+
     void Awake()
     {
         if (Instance == null)
@@ -22,13 +24,15 @@ public class UnitActionSystem : MonoBehaviour
 
     void Update()
     {
+        if(isBusy) return;
         // Left mouse button
         if (Input.GetMouseButtonDown(0) && selectedUnit!=null)
         {
             GridPosition mouseGridPosition = LevelGrid.Instance.GetGridPosition(MouseWorld.GetPosition());
             if (selectedUnit.GetMoveAction().IsValidActionGridPosition(mouseGridPosition))
             {
-                selectedUnit.GetMoveAction().Move(mouseGridPosition);
+                SetBusy();
+                selectedUnit.GetMoveAction().Move(mouseGridPosition,ClearBusy);
             }
             
         }
@@ -40,8 +44,19 @@ public class UnitActionSystem : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.P))
         {
-            selectedUnit.GetSpinAction().Spin();
+            SetBusy();
+            selectedUnit.GetSpinAction().Spin(ClearBusy);
         }
+    }
+
+    private void SetBusy()
+    {
+        isBusy = true;
+    }
+
+    private void ClearBusy()
+    {
+        isBusy = false;
     }
 
     private void TryHandleUnitSelection()

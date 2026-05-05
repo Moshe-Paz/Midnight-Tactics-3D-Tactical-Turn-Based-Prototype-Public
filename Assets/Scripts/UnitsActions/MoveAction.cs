@@ -1,9 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class MoveAction : BaseAction
 {
-
     [SerializeField] private Vector3 targetPosition;
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private float rotateSpeed = 20f;
@@ -23,8 +23,9 @@ public class MoveAction : BaseAction
         targetPosition = transform.position;
     }
 
-    public void Move(GridPosition targetPosition)
+    public void Move(GridPosition targetPosition,Action onActionComplete)
     {
+        this.onActionComplete = onActionComplete;
         this.targetPosition = LevelGrid.Instance.GetWorldPosition(targetPosition);
         isActive = true;
     }
@@ -61,6 +62,7 @@ public class MoveAction : BaseAction
             unit.SetUnitGridPosition(newGridPosition);
             }
             isActive = false;
+            onActionComplete();
             
         }
     }
