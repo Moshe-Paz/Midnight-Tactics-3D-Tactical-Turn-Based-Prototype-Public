@@ -25,7 +25,7 @@ public class UnitActionSystem : MonoBehaviour
         // Left mouse button
         if (Input.GetMouseButtonDown(0) && selectedUnit!=null)
         {
-           selectedUnit.Move(MouseWorld.GetPosition());
+           selectedUnit.GetMoveAction().Move(MouseWorld.GetPosition());
         }
         // Right mouse button
         if (Input.GetMouseButtonDown(1))

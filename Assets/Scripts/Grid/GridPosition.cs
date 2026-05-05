@@ -1,4 +1,5 @@
 using System;
+using System.IO.Compression;
 
 public struct GridPosition : IEquatable<GridPosition>
 {
@@ -24,6 +25,15 @@ public struct GridPosition : IEquatable<GridPosition>
     {
         return !(a==b);
     }
+    public static GridPosition operator +(GridPosition a, GridPosition b)
+    {
+        return new GridPosition(a.x + b.x ,a.z + b.z);
+    }
+    public static GridPosition operator -(GridPosition a, GridPosition b)
+    {
+        return new GridPosition(a.x - b.x ,a.z - b.z);
+    }
+
 
     public override bool Equals(object obj)
     {
