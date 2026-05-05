@@ -23,9 +23,9 @@ public class MoveAction : MonoBehaviour
         targetPosition = transform.position;
     }
 
-    public void Move(Vector3 targetPosition)
+    public void Move(GridPosition targetPosition)
     {
-        this.targetPosition = targetPosition;
+        this.targetPosition = LevelGrid.Instance.GetWorldPosition(targetPosition);
     }
 
     void Update()
@@ -62,10 +62,17 @@ public class MoveAction : MonoBehaviour
         }
     }
 
-    public List<GridPosition> GetValidActionGridPositionList()
+    public bool IsValidActionGridPosition(GridPosition gridPosition)
+    {
+        List<GridPosition> validGridPosition = GetValidActionGridPositionList();
+        return validGridPosition.Contains(gridPosition);
+    }
+
+    private List<GridPosition> GetValidActionGridPositionList()
     {
         List<GridPosition> validGridPositionList = new List<GridPosition>();
         GridPosition unitGridPosition = unit.GetUnitGridPosition();
+        LevelGrid levelGrid = unit.GetUnitLevelGrid();
 
         for (int x = -maxMoveDistance; x < maxMoveDistance; x++)
         {
@@ -73,6 +80,26 @@ public class MoveAction : MonoBehaviour
             {
                 GridPosition offsetGridPosition = new GridPosition(x,z);
                 GridPosition testGridPosition = unitGridPosition + offsetGridPosition;
+
+                if (!levelGrid.IsValidGridPosition(testGridPosition))
+                {
+                    // check if the testGridPosition inside the grid bounds
+                    continue;
+                }
+
+                if(unitGridPosition == testGridPosition)
+                {
+                    // check if the testGridPosition is the same one the unit already stand on 
+                    continue;
+                }
+
+                if (levelGrid.HasAnyUnitOnGridPosition(testGridPosition))
+                {
+                    // check if the testGridPosition dosent have any Units on it
+                    continue;
+                }
+
+                validGridPositionList.Add(testGridPosition);
             }
         }
 
