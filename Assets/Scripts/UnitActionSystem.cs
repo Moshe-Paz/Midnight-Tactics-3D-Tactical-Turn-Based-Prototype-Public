@@ -37,6 +37,11 @@ public class UnitActionSystem : MonoBehaviour
         {
             TryHandleUnitSelection();
         }
+
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            selectedUnit.GetSpinAction().Spin();
+        }
     }
 
     private void TryHandleUnitSelection()

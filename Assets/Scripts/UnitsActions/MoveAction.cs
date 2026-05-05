@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MoveAction : MonoBehaviour
+public class MoveAction : BaseAction
 {
 
     [SerializeField] private Vector3 targetPosition;
@@ -9,13 +9,13 @@ public class MoveAction : MonoBehaviour
     [SerializeField] private float rotateSpeed = 20f;
     [SerializeField] int maxMoveDistance = 4;
 
-    private Animator animator;
-    private Unit unit;
 
-    void Awake()
+    private Animator animator;
+
+    protected override void Awake()
     {
+        base.Awake();
         animator = GetComponentInChildren<Animator>();
-        unit = GetComponent<Unit>();
     }
 
     void Start()
@@ -26,10 +26,12 @@ public class MoveAction : MonoBehaviour
     public void Move(GridPosition targetPosition)
     {
         this.targetPosition = LevelGrid.Instance.GetWorldPosition(targetPosition);
+        isActive = true;
     }
 
     void Update()
     {
+        if(!isActive) return;
         HandleMovement();
     }
 
@@ -58,6 +60,7 @@ public class MoveAction : MonoBehaviour
             levelGrid.UnitMovedGridPosition(unit,gridPosition,newGridPosition);
             unit.SetUnitGridPosition(newGridPosition);
             }
+            isActive = false;
             
         }
     }

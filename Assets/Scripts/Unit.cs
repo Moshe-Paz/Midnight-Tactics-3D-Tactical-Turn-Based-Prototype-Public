@@ -6,6 +6,7 @@ public class Unit : MonoBehaviour
     [SerializeField] private GridPosition gridPosition;
     private LevelGrid levelGrid;
     private MoveAction moveAction;
+    private SpinAction spinAction;
 
     void Start()
     {
@@ -15,6 +16,11 @@ public class Unit : MonoBehaviour
     public MoveAction GetMoveAction()
     {
         return moveAction;
+    }
+
+    public SpinAction GetSpinAction()
+    {
+        return spinAction;
     }
 
     public GridPosition GetUnitGridPosition()
@@ -35,6 +41,8 @@ public class Unit : MonoBehaviour
     private void InitalizeUnitValue()
     {
         moveAction = GetComponent<MoveAction>();
+        spinAction = GetComponent<SpinAction>();
+
         levelGrid = LevelGrid.Instance;
         gridPosition = levelGrid.GetGridPosition(transform.position);
         levelGrid.AddUnitAtGridPosition(gridPosition,this);
