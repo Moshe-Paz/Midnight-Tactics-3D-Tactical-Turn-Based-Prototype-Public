@@ -1,16 +1,18 @@
+using System;
 using UnityEngine;
 
 public class Unit : MonoBehaviour
 {
     
     [SerializeField] private GridPosition gridPosition;
+    public static event EventHandler OnAnyActionPointsChanged;
     private LevelGrid levelGrid;
     private MoveAction moveAction;
     private SpinAction spinAction;
     private BaseAction[] baseActionArray;
     [SerializeField] private int maxAtionPoints = 2;
     private int currentActionPoints;
-
+    private TurnSystem turnSystem;
 
     void Awake()
     {
@@ -19,6 +21,7 @@ public class Unit : MonoBehaviour
     void Start()
     {
         InitalizeUnitGridValues();
+        SubscribeToEvents();
     }
 
     private void InitalizeUnitValue()
@@ -34,6 +37,12 @@ public class Unit : MonoBehaviour
         levelGrid = LevelGrid.Instance;
         gridPosition = levelGrid.GetGridPosition(transform.position);
         levelGrid.AddUnitAtGridPosition(gridPosition,this);
+    }
+
+    private void SubscribeToEvents()
+    {
+        turnSystem = TurnSystem.Instance;
+        turnSystem.OnTrunChange += TurnSystem_OnTrunChange;
     }
 
     public MoveAction GetMoveAction()
@@ -101,11 +110,18 @@ public class Unit : MonoBehaviour
     private void SpendActionPoints(int amount)
     {
         currentActionPoints -= amount;
+        OnAnyActionPointsChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public void ResetUnitActionPoints()
+    private void ResetUnitActionPoints()
     {
         currentActionPoints = maxAtionPoints;
+        OnAnyActionPointsChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void TurnSystem_OnTrunChange(object sender, EventArgs empty)
+    {
+        ResetUnitActionPoints();
     }
 
     

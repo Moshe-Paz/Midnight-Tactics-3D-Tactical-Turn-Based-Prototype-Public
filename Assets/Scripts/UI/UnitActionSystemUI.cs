@@ -11,11 +11,14 @@ public class UnitActionSystemUI : MonoBehaviour
 
     private UnitActionSystem unitActionSystem;
     private List<ActionButtonUI> actionButtonUIList;
+    private TurnSystem turnSystem;
 
     void Awake()
     {
         actionButtonUIList = new List<ActionButtonUI>();
         unitActionSystem = UnitActionSystem.Instance;
+        turnSystem = TurnSystem.Instance;
+        
     }
 
     private void Start()
@@ -31,6 +34,9 @@ public class UnitActionSystemUI : MonoBehaviour
         unitActionSystem.OnSelectedUnitChanged += UnitActionSystem_OnSelectedUnitChanged;
         unitActionSystem.OnSelectedActionChanged += UnitActionSystem_OnSelectedActionChanged;
         unitActionSystem.OnActionStarted += UnitActionSystem_OnActionStarted;  
+        turnSystem.OnTrunChange += TurnSystem_OnTrunChange;
+        Unit.OnAnyActionPointsChanged += Unit_OnAnyActionPointsChanged;
+        
     }
 
     private void CreateUnitActionButtons()
@@ -76,7 +82,6 @@ public class UnitActionSystemUI : MonoBehaviour
         
         foreach(ActionButtonUI actionButtonUI in actionButtonUIList)
         {
-            
             actionButtonUI.UpdateSelectedVisual();
         }
     }
@@ -86,6 +91,16 @@ public class UnitActionSystemUI : MonoBehaviour
         Unit selectedUnit = unitActionSystem.GetSelectedUnit();
 
         actionPointsTMP.text = "Action Points: " + selectedUnit.GetCurrentActionPoints();
+    }
+
+    private void TurnSystem_OnTrunChange(object sender, EventArgs empty)
+    {
+        UpdateActionPoints();
+    }
+
+    private void Unit_OnAnyActionPointsChanged(object sender, EventArgs empty)
+    {
+        UpdateActionPoints();
     }
 
 }

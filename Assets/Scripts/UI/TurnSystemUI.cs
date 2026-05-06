@@ -1,0 +1,39 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class TurnSystemUI : MonoBehaviour
+{
+    [SerializeField] Button endTurnButton;
+    [SerializeField] TextMeshProUGUI currentTurnTMP;
+
+    private TurnSystem turnSystem;
+
+
+    void Start()
+    {
+        turnSystem = TurnSystem.Instance;
+        turnSystem.OnTrunChange += TurnSystem_OnTrunChange;
+        SetEndTurnButton();
+        SetCurrentTurnTMP();
+    }
+    private void SetEndTurnButton()
+    {
+        endTurnButton.onClick.AddListener(() =>
+            turnSystem.NextTurn()
+        );
+    }
+
+    private void SetCurrentTurnTMP()
+    {
+        int currentTurn = turnSystem.GetTurnNumber();
+        currentTurnTMP.text = "Turn: " + currentTurn;
+    }
+
+    private void TurnSystem_OnTrunChange(object sender, EventArgs empty)
+    {
+        SetCurrentTurnTMP();
+    }
+
+}
