@@ -7,6 +7,7 @@ public class UnitActionSystem : MonoBehaviour
 {
     public event EventHandler OnSelectedUnitChanged;
     public event EventHandler OnSelectedActionChanged;
+    public event EventHandler OnActionStarted;
     public event EventHandler<bool> OnBusyChange;
     public static UnitActionSystem Instance {get; private set;}
     [SerializeField] Unit selectedUnit;
@@ -49,13 +50,14 @@ public class UnitActionSystem : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             GridPosition mouseGridPosition = LevelGrid.Instance.GetGridPosition(MouseWorld.GetPosition());
-            if (selectedAction.IsValidActionGridPosition(mouseGridPosition))
+            if (selectedAction.IsValidActionGridPosition(mouseGridPosition) 
+                && selectedUnit.TrySpendActionPointsToTakeAction(selectedAction))
             {
                 SetBusy();
                 selectedAction.TakeAction(mouseGridPosition,ClearBusy);
-            }
-            
 
+                OnActionStarted?.Invoke(this,EventArgs.Empty);
+            }
         }
     }
 

@@ -15,6 +15,13 @@ public class MoveAction : BaseAction
     protected override void Awake()
     {
         base.Awake();
+        InitalizeActionData();
+        
+    }
+    public override void InitalizeActionData()
+    {
+        actionPointsCost = 2;
+        actionName = "Move";
         animator = GetComponentInChildren<Animator>();
     }
 
@@ -107,10 +114,5 @@ public class MoveAction : BaseAction
 
     }
 
-    public override string GetActionName()
-    {
-        actionName = "Move";
-        return actionName;
-    }
 
 }

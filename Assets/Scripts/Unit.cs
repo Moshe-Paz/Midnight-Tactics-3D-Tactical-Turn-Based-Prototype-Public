@@ -8,6 +8,8 @@ public class Unit : MonoBehaviour
     private MoveAction moveAction;
     private SpinAction spinAction;
     private BaseAction[] baseActionArray;
+    [SerializeField] private int maxAtionPoints = 2;
+    private int currentActionPoints;
 
 
     void Awake()
@@ -16,8 +18,22 @@ public class Unit : MonoBehaviour
     }
     void Start()
     {
-        
         InitalizeUnitGridValues();
+    }
+
+    private void InitalizeUnitValue()
+    {
+        moveAction = GetComponent<MoveAction>();
+        spinAction = GetComponent<SpinAction>();
+        baseActionArray = GetComponents<BaseAction>();
+        currentActionPoints = maxAtionPoints;
+    }
+
+    private void InitalizeUnitGridValues()
+    {
+        levelGrid = LevelGrid.Instance;
+        gridPosition = levelGrid.GetGridPosition(transform.position);
+        levelGrid.AddUnitAtGridPosition(gridPosition,this);
     }
 
     public MoveAction GetMoveAction()
@@ -50,18 +66,46 @@ public class Unit : MonoBehaviour
         this.gridPosition = gridPosition;
     }
 
-    private void InitalizeUnitValue()
+    public int GetCurrentActionPoints()
     {
-        moveAction = GetComponent<MoveAction>();
-        spinAction = GetComponent<SpinAction>();
-        baseActionArray = GetComponents<BaseAction>();
+        return currentActionPoints;
     }
 
-    private void InitalizeUnitGridValues()
+    public bool TrySpendActionPointsToTakeAction(BaseAction baseAction)
     {
-        levelGrid = LevelGrid.Instance;
-        gridPosition = levelGrid.GetGridPosition(transform.position);
-        levelGrid.AddUnitAtGridPosition(gridPosition,this);
+        int actionPointCost = baseAction.GetActionPointsCost();
+
+        if (CanSpendActionPointsToTakeAction(actionPointCost))
+        {
+            SpendActionPoints(actionPointCost);
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+    
+    private bool CanSpendActionPointsToTakeAction(int actionPointCost)
+    {
+        if(currentActionPoints >= actionPointCost)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    private void SpendActionPoints(int amount)
+    {
+        currentActionPoints -= amount;
+    }
+
+    public void ResetUnitActionPoints()
+    {
+        currentActionPoints = maxAtionPoints;
     }
 
     

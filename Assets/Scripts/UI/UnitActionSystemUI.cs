@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class UnitActionSystemUI : MonoBehaviour
 {
     [SerializeField] private Transform actionButtonUIPrefab;
     [SerializeField] private Transform actionButtonContainerTransform;
+    [SerializeField] private TextMeshProUGUI actionPointsTMP;
 
     private UnitActionSystem unitActionSystem;
     private List<ActionButtonUI> actionButtonUIList;
@@ -18,10 +20,17 @@ public class UnitActionSystemUI : MonoBehaviour
 
     private void Start()
     {
-        unitActionSystem.OnSelectedUnitChanged+=UnitActionSystem_OnSelectedUnitChanged;
-        unitActionSystem.OnSelectedActionChanged+=UnitActionSystem_OnSelectedActionChanged;
+        SubscribeToEvents();
         CreateUnitActionButtons();
         UpdateSelectedVisual();
+        UpdateActionPoints();
+    }
+
+    private void SubscribeToEvents()
+    {
+        unitActionSystem.OnSelectedUnitChanged += UnitActionSystem_OnSelectedUnitChanged;
+        unitActionSystem.OnSelectedActionChanged += UnitActionSystem_OnSelectedActionChanged;
+        unitActionSystem.OnActionStarted += UnitActionSystem_OnActionStarted;  
     }
 
     private void CreateUnitActionButtons()
@@ -49,11 +58,17 @@ public class UnitActionSystemUI : MonoBehaviour
     {
         CreateUnitActionButtons();
         UpdateSelectedVisual();
+        UpdateActionPoints();
     }
 
     private void UnitActionSystem_OnSelectedActionChanged(object sender, EventArgs empty)
     {
         UpdateSelectedVisual();
+    }
+
+    private void UnitActionSystem_OnActionStarted(object sender, EventArgs empty)
+    {
+        UpdateActionPoints();
     }
 
     private void UpdateSelectedVisual()
@@ -64,6 +79,13 @@ public class UnitActionSystemUI : MonoBehaviour
             
             actionButtonUI.UpdateSelectedVisual();
         }
+    }
+
+    private void UpdateActionPoints()
+    {
+        Unit selectedUnit = unitActionSystem.GetSelectedUnit();
+
+        actionPointsTMP.text = "Action Points: " + selectedUnit.GetCurrentActionPoints();
     }
 
 }

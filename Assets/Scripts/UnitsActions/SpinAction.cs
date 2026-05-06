@@ -6,6 +6,18 @@ public class SpinAction : BaseAction
 {
     private float totalSpingAmount;
 
+    protected override void Awake()
+    {
+        base.Awake();
+        InitalizeActionData();
+    }
+
+    public override void InitalizeActionData()
+    {
+        actionPointsCost = 1;
+        actionName = "Spin";
+    }
+
     void Update()
     {
         if(!isActive) return;
@@ -32,13 +44,6 @@ public class SpinAction : BaseAction
             onActionComplete();  
         }
     }
-
-    public override string GetActionName()
-    {
-        actionName = "Spin";
-        return actionName;
-    }
-
     public override List<GridPosition> GetValidActionGridPositionList()
     {
         GridPosition unitGridPosition = unit.GetUnitGridPosition();
@@ -49,4 +54,5 @@ public class SpinAction : BaseAction
         };
 
     }
+
 }

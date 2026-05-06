@@ -7,14 +7,18 @@ public abstract class BaseAction : MonoBehaviour
     protected bool isActive;
     protected Unit unit;
     protected Action onActionComplete;
-    protected String actionName;
+    [SerializeField] protected String actionName;
+    [SerializeField] protected int actionPointsCost;
 
     protected virtual void Awake()
     {
         unit = GetComponent<Unit>();
     }
 
-    public abstract String GetActionName();
+    public String GetActionName() => actionName;
+    public int GetActionPointsCost() => actionPointsCost;
+     
+    public abstract void InitalizeActionData();
 
     public abstract void TakeAction(GridPosition gridPosition, Action onActionComplete);
 
@@ -25,4 +29,5 @@ public abstract class BaseAction : MonoBehaviour
     }
 
     public abstract List<GridPosition> GetValidActionGridPositionList();
+
 }
