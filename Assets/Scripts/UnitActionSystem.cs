@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class UnitActionSystem : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class UnitActionSystem : MonoBehaviour
     public static UnitActionSystem Instance {get; private set;}
     [SerializeField] Unit selectedUnit;
     [SerializeField] LayerMask unitLayerMask;
+
+    private BaseAction selectedAction;
 
     private bool isBusy;
 
@@ -22,30 +25,33 @@ public class UnitActionSystem : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        SetSelectedUnit(selectedUnit);
+    }
+
     void Update()
     {
         if(isBusy) return;
+        if(EventSystem.current.IsPointerOverGameObject()) return;
+        if(TryHandleUnitSelection()) return;
+        HandleSelectedAction();
+        
+    }
+
+    private void HandleSelectedAction()
+    {
         // Left mouse button
-        if (Input.GetMouseButtonDown(0) && selectedUnit!=null)
+        if (Input.GetMouseButtonDown(0))
         {
             GridPosition mouseGridPosition = LevelGrid.Instance.GetGridPosition(MouseWorld.GetPosition());
-            if (selectedUnit.GetMoveAction().IsValidActionGridPosition(mouseGridPosition))
+            if (selectedAction.IsValidActionGridPosition(mouseGridPosition))
             {
                 SetBusy();
-                selectedUnit.GetMoveAction().Move(mouseGridPosition,ClearBusy);
+                selectedAction.TakeAction(mouseGridPosition,ClearBusy);
             }
             
-        }
-        // Right mouse button
-        if (Input.GetMouseButtonDown(1))
-        {
-            TryHandleUnitSelection();
-        }
 
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            SetBusy();
-            selectedUnit.GetSpinAction().Spin(ClearBusy);
         }
     }
 
@@ -59,27 +65,49 @@ public class UnitActionSystem : MonoBehaviour
         isBusy = false;
     }
 
-    private void TryHandleUnitSelection()
+    private bool TryHandleUnitSelection()
     {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        if(Physics.Raycast(ray, out RaycastHit raycastHit, float.MaxValue, unitLayerMask))
+        // Right mouse button
+        if (Input.GetMouseButtonDown(1))
         {
-            if (raycastHit.collider.TryGetComponent<Unit>(out Unit unit))
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            if(Physics.Raycast(ray, out RaycastHit raycastHit, float.MaxValue, unitLayerMask))
             {
-                SetSelectedUnit(unit);
+                if (raycastHit.collider.TryGetComponent<Unit>(out Unit unit))
+                {
+                    if(unit == selectedUnit)
+                    {
+                        return false;
+                    }
+                    SetSelectedUnit(unit);
+                    return true;
+                }
             }
         }
+        return false;
     }
 
     private void SetSelectedUnit(Unit unit)
     {
         selectedUnit = unit;
+        SetSelectedAction(unit.GetMoveAction());
+
         // check there is no null ( there is a supscribe to the event) if there is fire the event
         OnSelectedUnitChanged?.Invoke(this,EventArgs.Empty);
+    }
+
+    public void SetSelectedAction(BaseAction baseAction)
+    {
+        selectedAction = baseAction;
     }
 
     public Unit GetSelectedUnit()
     {
         return selectedUnit;
+    }
+
+    public BaseAction GetSelectedAction()
+    {
+        return selectedAction;
     }
 }

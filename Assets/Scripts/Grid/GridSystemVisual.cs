@@ -8,11 +8,18 @@ public class GridSystemVisual : MonoBehaviour
     private GridSystemVisualSingle[,] gridSystemVisualSingleArray;
 
     private LevelGrid levelGrid;
+    private UnitActionSystem unitActionSystem;
 
     void Start()
     {
         levelGrid = LevelGrid.Instance;
+        unitActionSystem = UnitActionSystem.Instance;
         SetGridSystemVisual();
+    }
+
+    void Update()
+    {
+        UpdateGridVisual();
     }
 
 
@@ -62,6 +69,9 @@ public class GridSystemVisual : MonoBehaviour
 
     private void UpdateGridVisual()
     {
-        
+        HideAllGridPosition();
+
+        BaseAction selectedAction = unitActionSystem.GetSelectedAction();
+        ShowGridPositionList(selectedAction.GetValidActionGridPositionList());
     }
 }

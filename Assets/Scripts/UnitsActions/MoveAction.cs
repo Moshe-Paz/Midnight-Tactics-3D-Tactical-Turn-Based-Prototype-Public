@@ -23,7 +23,7 @@ public class MoveAction : BaseAction
         targetPosition = transform.position;
     }
 
-    public void Move(GridPosition targetPosition,Action onActionComplete)
+    public override void TakeAction(GridPosition targetPosition,Action onActionComplete)
     {
         this.onActionComplete = onActionComplete;
         this.targetPosition = LevelGrid.Instance.GetWorldPosition(targetPosition);
@@ -67,13 +67,7 @@ public class MoveAction : BaseAction
         }
     }
 
-    public bool IsValidActionGridPosition(GridPosition gridPosition)
-    {
-        List<GridPosition> validGridPosition = GetValidActionGridPositionList();
-        return validGridPosition.Contains(gridPosition);
-    }
-
-    private List<GridPosition> GetValidActionGridPositionList()
+    public override List<GridPosition> GetValidActionGridPositionList()
     {
         List<GridPosition> validGridPositionList = new List<GridPosition>();
         GridPosition unitGridPosition = unit.GetUnitGridPosition();
@@ -118,4 +112,5 @@ public class MoveAction : BaseAction
         actionName = "Move";
         return actionName;
     }
+
 }
