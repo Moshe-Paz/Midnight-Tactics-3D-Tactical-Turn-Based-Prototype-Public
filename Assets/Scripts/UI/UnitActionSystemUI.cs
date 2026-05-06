@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class UnitActionSystemUI : MonoBehaviour
@@ -7,13 +8,20 @@ public class UnitActionSystemUI : MonoBehaviour
     [SerializeField] private Transform actionButtonContainerTransform;
 
     private UnitActionSystem unitActionSystem;
+    private List<ActionButtonUI> actionButtonUIList;
 
+    void Awake()
+    {
+        actionButtonUIList = new List<ActionButtonUI>();
+        unitActionSystem = UnitActionSystem.Instance;
+    }
 
     private void Start()
     {
-        unitActionSystem = UnitActionSystem.Instance;
         unitActionSystem.OnSelectedUnitChanged+=UnitActionSystem_OnSelectedUnitChanged;
+        unitActionSystem.OnSelectedActionChanged+=UnitActionSystem_OnSelectedActionChanged;
         CreateUnitActionButtons();
+        UpdateSelectedVisual();
     }
 
     private void CreateUnitActionButtons()
@@ -22,6 +30,8 @@ public class UnitActionSystemUI : MonoBehaviour
         {
             Destroy(buttonTransform.gameObject);
         }
+
+        actionButtonUIList.Clear();
         
         Unit selectedUnit = unitActionSystem.GetSelectedUnit();
 
@@ -31,11 +41,29 @@ public class UnitActionSystemUI : MonoBehaviour
             ActionButtonUI actionButtonUI = actionButtonTransform.GetComponent<ActionButtonUI>();
 
             actionButtonUI.SetBaseAction(baseAction);
+            actionButtonUIList.Add(actionButtonUI);
         }
     }
 
     private void UnitActionSystem_OnSelectedUnitChanged(object sender, EventArgs empty)
     {
         CreateUnitActionButtons();
+        UpdateSelectedVisual();
     }
+
+    private void UnitActionSystem_OnSelectedActionChanged(object sender, EventArgs empty)
+    {
+        UpdateSelectedVisual();
+    }
+
+    private void UpdateSelectedVisual()
+    {
+        
+        foreach(ActionButtonUI actionButtonUI in actionButtonUIList)
+        {
+            
+            actionButtonUI.UpdateSelectedVisual();
+        }
+    }
+
 }
