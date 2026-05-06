@@ -7,10 +7,17 @@ public class Unit : MonoBehaviour
     private LevelGrid levelGrid;
     private MoveAction moveAction;
     private SpinAction spinAction;
+    private BaseAction[] baseActionArray;
 
-    void Start()
+
+    void Awake()
     {
         InitalizeUnitValue();
+    }
+    void Start()
+    {
+        
+        InitalizeUnitGridValues();
     }
 
     public MoveAction GetMoveAction()
@@ -21,6 +28,11 @@ public class Unit : MonoBehaviour
     public SpinAction GetSpinAction()
     {
         return spinAction;
+    }
+
+    public BaseAction[] GetBaseActionArray()
+    {
+        return baseActionArray;
     }
 
     public GridPosition GetUnitGridPosition()
@@ -42,7 +54,11 @@ public class Unit : MonoBehaviour
     {
         moveAction = GetComponent<MoveAction>();
         spinAction = GetComponent<SpinAction>();
+        baseActionArray = GetComponents<BaseAction>();
+    }
 
+    private void InitalizeUnitGridValues()
+    {
         levelGrid = LevelGrid.Instance;
         gridPosition = levelGrid.GetGridPosition(transform.position);
         levelGrid.AddUnitAtGridPosition(gridPosition,this);

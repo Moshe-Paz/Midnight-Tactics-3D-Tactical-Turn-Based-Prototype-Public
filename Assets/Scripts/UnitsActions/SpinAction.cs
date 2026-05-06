@@ -31,4 +31,10 @@ public class SpinAction : BaseAction
             onActionComplete();  
         }
     }
+
+    public override string GetActionName()
+    {
+        actionName = "Spin";
+        return actionName;
+    }
 }
