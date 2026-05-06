@@ -1,4 +1,5 @@
 using System;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -6,6 +7,7 @@ public class UnitActionSystem : MonoBehaviour
 {
     public event EventHandler OnSelectedUnitChanged;
     public event EventHandler OnSelectedActionChanged;
+    public event EventHandler<bool> OnBusyChange;
     public static UnitActionSystem Instance {get; private set;}
     [SerializeField] Unit selectedUnit;
     [SerializeField] LayerMask unitLayerMask;
@@ -60,11 +62,13 @@ public class UnitActionSystem : MonoBehaviour
     private void SetBusy()
     {
         isBusy = true;
+        OnBusyChange?.Invoke(this,isBusy);
     }
 
     private void ClearBusy()
     {
         isBusy = false;
+        OnBusyChange?.Invoke(this,isBusy);
     }
 
     private bool TryHandleUnitSelection()
