@@ -37,11 +37,11 @@ public class UnitActionSystem : MonoBehaviour
 
     void Update()
     {
+        if(!TurnSystem.Instance.IsPlayerTrun()) return;
         if(isBusy) return;
         if(EventSystem.current.IsPointerOverGameObject()) return;
         if(TryHandleUnitSelection()) return;
         HandleSelectedAction();
-        
     }
 
     private void HandleSelectedAction()
@@ -83,7 +83,7 @@ public class UnitActionSystem : MonoBehaviour
             {
                 if (raycastHit.collider.TryGetComponent<Unit>(out Unit unit))
                 {
-                    if(unit == selectedUnit)
+                    if(unit == selectedUnit || unit.IsEnemy())
                     {
                         return false;
                     }

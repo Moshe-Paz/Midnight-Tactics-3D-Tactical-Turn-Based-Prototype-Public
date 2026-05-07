@@ -5,12 +5,13 @@ public class Unit : MonoBehaviour
 {
     
     [SerializeField] private GridPosition gridPosition;
+    [SerializeField] private int maxAtionPoints = 2;
+    [SerializeField] bool isEnemy;
     public static event EventHandler OnAnyActionPointsChanged;
     private LevelGrid levelGrid;
     private MoveAction moveAction;
     private SpinAction spinAction;
     private BaseAction[] baseActionArray;
-    [SerializeField] private int maxAtionPoints = 2;
     private int currentActionPoints;
     private TurnSystem turnSystem;
 
@@ -80,6 +81,11 @@ public class Unit : MonoBehaviour
         return currentActionPoints;
     }
 
+    public bool IsEnemy()
+    {
+        return isEnemy;
+    }
+
     public bool TrySpendActionPointsToTakeAction(BaseAction baseAction)
     {
         int actionPointCost = baseAction.GetActionPointsCost();
@@ -121,7 +127,12 @@ public class Unit : MonoBehaviour
 
     private void TurnSystem_OnTrunChange(object sender, EventArgs empty)
     {
-        ResetUnitActionPoints();
+        if((IsEnemy() && !turnSystem.IsPlayerTrun()) || 
+            !IsEnemy() && turnSystem.IsPlayerTrun())
+        {
+            ResetUnitActionPoints();
+        }
+        
     }
 
     
