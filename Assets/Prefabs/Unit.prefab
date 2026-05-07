@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3253201845066888645}
   - component: {fileID: 3058068271051102194}
   - component: {fileID: 107961771392732513}
+  - component: {fileID: -2618510061165324400}
   - component: {fileID: 2676544408475352110}
   - component: {fileID: 5079267333362345611}
   - component: {fileID: 5969719354846030317}
@@ -73,6 +74,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   maxAtionPoints: 2
   isEnemy: 0
+--- !u!114 &-2618510061165324400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7042683814639080349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c87a8e57c4287bf4ebb616f19924eb24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimator
 --- !u!114 &2676544408475352110
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -9,12 +9,15 @@ public class MoveAction : BaseAction
     [SerializeField] private float rotateSpeed = 20f;
     [SerializeField] int maxMoveDistance = 4;
 
-    private Animator animator;
+    /// <summary>
+    /// Event to controll Unit Move animation, send bool for the IsWalking.
+    /// </summary>
+    public event EventHandler<bool> OnMoveAnimation;
+
     public override void InitializeAwakeActionData()
     {
         actionPointsCost = 2;
         actionName = "Move";
-        animator = GetComponentInChildren<Animator>();
     }
 
     void Start()
@@ -26,6 +29,8 @@ public class MoveAction : BaseAction
     {
         ActionStart(onActionComplete);
         this.targetPosition = LevelGrid.Instance.GetWorldPosition(targetPosition);
+
+        OnMoveAnimation?.Invoke(this,true);
     }
 
     void Update()
@@ -41,14 +46,12 @@ public class MoveAction : BaseAction
         {
             Vector3 distance = (this.targetPosition - transform.position).normalized;
             transform.position += Time.deltaTime*moveSpeed*distance;
-            animator.SetBool("IsWalking", true);
 
             transform.forward = Vector3.Lerp(transform.forward,distance,Time.deltaTime*rotateSpeed);
         }
         else
         {
             transform.position = targetPosition;
-            animator.SetBool("IsWalking", false);
 
             LevelGrid levelGrid = unit.GetUnitLevelGrid();
             GridPosition gridPosition  = unit.GetUnitGridPosition();
@@ -60,6 +63,7 @@ public class MoveAction : BaseAction
             unit.SetUnitGridPosition(newGridPosition);
             }
 
+            OnMoveAnimation?.Invoke(this,false);
             ActionComplete();
         }
     }
