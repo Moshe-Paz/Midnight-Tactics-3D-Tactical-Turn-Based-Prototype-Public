@@ -9,16 +9,8 @@ public class MoveAction : BaseAction
     [SerializeField] private float rotateSpeed = 20f;
     [SerializeField] int maxMoveDistance = 4;
 
-
     private Animator animator;
-
-    protected override void Awake()
-    {
-        base.Awake();
-        InitalizeActionData();
-        
-    }
-    public override void InitalizeActionData()
+    public override void InitializeAwakeActionData()
     {
         actionPointsCost = 2;
         actionName = "Move";
@@ -32,9 +24,8 @@ public class MoveAction : BaseAction
 
     public override void TakeAction(GridPosition targetPosition,Action onActionComplete)
     {
-        this.onActionComplete = onActionComplete;
+        ActionStart(onActionComplete);
         this.targetPosition = LevelGrid.Instance.GetWorldPosition(targetPosition);
-        isActive = true;
     }
 
     void Update()
@@ -68,9 +59,8 @@ public class MoveAction : BaseAction
             levelGrid.UnitMovedGridPosition(unit,gridPosition,newGridPosition);
             unit.SetUnitGridPosition(newGridPosition);
             }
-            isActive = false;
-            onActionComplete();
-            
+
+            ActionComplete();
         }
     }
 
@@ -101,7 +91,7 @@ public class MoveAction : BaseAction
 
                 if (levelGrid.HasAnyUnitOnGridPosition(testGridPosition))
                 {
-                    // check if the testGridPosition dosent have any Units on it
+                    // Grid position have already Unit on itת Grid position occupied
                     continue;
                 }
 
@@ -109,9 +99,7 @@ public class MoveAction : BaseAction
             }
         }
 
-
         return validGridPositionList;
-
     }
 
 

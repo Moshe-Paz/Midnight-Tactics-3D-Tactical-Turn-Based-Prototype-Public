@@ -6,13 +6,7 @@ public class SpinAction : BaseAction
 {
     private float totalSpingAmount;
 
-    protected override void Awake()
-    {
-        base.Awake();
-        InitalizeActionData();
-    }
-
-    public override void InitalizeActionData()
+    public override void InitializeAwakeActionData()
     {
         actionPointsCost = 1;
         actionName = "Spin";
@@ -25,8 +19,7 @@ public class SpinAction : BaseAction
     }
     public override void TakeAction(GridPosition gridPosition, Action onActionComplete)
     {
-        this.onActionComplete = onActionComplete;
-        isActive = true;
+        ActionStart(onActionComplete);
         totalSpingAmount = 0f;
     }
 
@@ -40,8 +33,7 @@ public class SpinAction : BaseAction
         if(totalSpingAmount > 360f)
         {
             // made one full spin
-            isActive = false;
-            onActionComplete();  
+            ActionComplete();  
         }
     }
     public override List<GridPosition> GetValidActionGridPositionList()
@@ -52,7 +44,6 @@ public class SpinAction : BaseAction
         {
             unitGridPosition
         };
-
     }
 
 }

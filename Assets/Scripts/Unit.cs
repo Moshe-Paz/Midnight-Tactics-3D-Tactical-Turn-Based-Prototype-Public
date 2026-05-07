@@ -66,6 +66,11 @@ public class Unit : MonoBehaviour
         return gridPosition;
     }
 
+    public Vector3 GetUnitWorldPosition()
+    {
+        return transform.position;
+    }
+
     public LevelGrid GetUnitLevelGrid()
     {
         return levelGrid;
@@ -133,6 +138,11 @@ public class Unit : MonoBehaviour
             ResetUnitActionPoints();
         }
         
+    }
+
+    public void Damage()
+    {
+        print("Unit " + transform + " Took damage");
     }
 
     

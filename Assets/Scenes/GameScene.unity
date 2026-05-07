@@ -3116,6 +3116,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5969719354846030317, guid: dcf9471076fc940438b960683a8472b3, type: 3}
+      propertyPath: shootRotateToTargetTime
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7042683814639080349, guid: dcf9471076fc940438b960683a8472b3, type: 3}
       propertyPath: m_Name
       value: Unit

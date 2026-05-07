@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
 {
-    private float timer = 5f;
+    private float timer = 2f;
     private TurnSystem turnSystem;
 
 
@@ -26,6 +26,6 @@ public class EnemyAI : MonoBehaviour
 
     private void turnSystem_OnTrunChange(object sender, EventArgs empty)
     {
-        timer = 5f;
+        timer = 2f;
     }
 }
