@@ -101,6 +101,11 @@ public class ShootAction : BaseAction
         targetUnit.Damage();
     }
 
+    public Unit GetTargetUnit()
+    {
+        return targetUnit;
+    }
+
     public override List<GridPosition> GetValidActionGridPositionList()
     {
         List<GridPosition> validGridPositionList = new List<GridPosition>();

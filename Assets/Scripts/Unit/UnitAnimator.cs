@@ -3,6 +3,10 @@ using UnityEngine;
 
 public class UnitAnimator : MonoBehaviour
 {
+    [Header("Shooting vars")]
+    [SerializeField] Transform bulletProjectilePrefab;
+    [SerializeField] Transform firePoint;
+
     private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
     private static readonly int Shoot = Animator.StringToHash("Shoot");
     private Animator animator;
@@ -31,6 +35,21 @@ public class UnitAnimator : MonoBehaviour
     private void ShootAction_OnShootAnimation(object sender, EventArgs empty)
     {
         animator.SetTrigger(Shoot);
+
+        Transform bulletProjectileTransform = Instantiate(bulletProjectilePrefab,
+        firePoint.position,
+        Quaternion.identity);
+
+        BulletProjectile bulletProjectile = bulletProjectileTransform.GetComponent<BulletProjectile>();
+        // return the Unit world position pivot (feet)
+        Vector3 targetUnitWorldPosition = shootAction.GetTargetUnit().GetUnitWorldPosition();
+
+        // setting the Y of the position to be the same as the firePoint
+        // In the future can Add diffrent points on the target like head, body, hands for different damage amount
+        // and shoot succsess %
+        targetUnitWorldPosition.y = firePoint.position.y;
+
+        bulletProjectile.Setup(targetUnitWorldPosition);
     }
 
 }
