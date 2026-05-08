@@ -8,6 +8,7 @@ public class Unit : MonoBehaviour
     [SerializeField] private int maxAtionPoints = 2;
     [SerializeField] bool isEnemy;
     public static event EventHandler OnAnyActionPointsChanged;
+    public event EventHandler OnActionPointsChangedUI;
     private LevelGrid levelGrid;
     private MoveAction moveAction;
     private SpinAction spinAction;
@@ -125,12 +126,14 @@ public class Unit : MonoBehaviour
     {
         currentActionPoints -= amount;
         OnAnyActionPointsChanged?.Invoke(this, EventArgs.Empty);
+        OnActionPointsChangedUI?.Invoke(this, EventArgs.Empty);
     }
 
     private void ResetUnitActionPoints()
     {
         currentActionPoints = maxAtionPoints;
         OnAnyActionPointsChanged?.Invoke(this, EventArgs.Empty);
+        OnActionPointsChangedUI?.Invoke(this, EventArgs.Empty);
     }
 
     private void TurnSystem_OnTrunChange(object sender, EventArgs empty)

@@ -4,6 +4,7 @@ using UnityEngine;
 public class HealthSystem : MonoBehaviour
 {
     public event EventHandler OnDeath;
+    public event EventHandler OnDamged;
     public event EventHandler<OnDeathRagdollEventArgs> OnDeathRagdoll;
 
     public class OnDeathRagdollEventArgs : EventArgs
@@ -30,23 +31,22 @@ public class HealthSystem : MonoBehaviour
         {
             currentHealth = 0;
         }
+
+        OnDamged?.Invoke(this, EventArgs.Empty);
+        
         if(currentHealth == 0)
         {
             switch (baseAction)
             {
-                
                 case ShootAction:
                 explosionForce = 300f;
                 explosionRadius = 10f;
                 break;
-
-
             }
 
             Die();
         }
 
-        print("CurentHealth: " + currentHealth);
     }
 
     private void Die()
@@ -57,6 +57,11 @@ public class HealthSystem : MonoBehaviour
             explosionForce = this.explosionForce,
             explosionRadius = this.explosionRadius
         });
+    }
+
+    public float GetHealthNormalized()
+    {
+        return (float)currentHealth/maxHealth;
     }
 
 
