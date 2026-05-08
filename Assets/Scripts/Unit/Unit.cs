@@ -148,9 +148,9 @@ public class Unit : MonoBehaviour
         levelGrid.RemoveUnitAtGridPosition(gridPosition, this);
         Destroy(gameObject);
     }
-    public void Damage(int damageAmount)
+    public void Damage(int damageAmount, BaseAction baseAction)
     {
-        healthSystem.Damage(damageAmount);
+        healthSystem.Damage(damageAmount,baseAction);
     }
 
     

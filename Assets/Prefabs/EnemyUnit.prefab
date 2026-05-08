@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -2101722465120174138, guid: dcf9471076fc940438b960683a8472b3, type: 3}
+      propertyPath: unitMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 7d22fc6b9a431b043a917fb89a80bcfc, type: 2}
     - target: {fileID: 107961771392732513, guid: dcf9471076fc940438b960683a8472b3, type: 3}
       propertyPath: isEnemy
       value: 1

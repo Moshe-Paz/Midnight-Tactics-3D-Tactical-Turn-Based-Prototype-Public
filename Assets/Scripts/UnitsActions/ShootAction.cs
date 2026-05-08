@@ -99,7 +99,7 @@ public class ShootAction : BaseAction
     private void Shoot()
     {
         OnShootAnimation?.Invoke(this, EventArgs.Empty);
-        targetUnit.Damage(damageAmount);
+        targetUnit.Damage(damageAmount,this);
     }
 
     public Unit GetTargetUnit()

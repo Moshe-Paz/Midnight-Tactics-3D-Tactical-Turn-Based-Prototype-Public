@@ -1,0 +1,63 @@
+using System;
+using UnityEngine;
+
+public class HealthSystem : MonoBehaviour
+{
+    public event EventHandler OnDeath;
+    public event EventHandler<OnDeathRagdollEventArgs> OnDeathRagdoll;
+
+    public class OnDeathRagdollEventArgs : EventArgs
+    {
+        public float explosionForce;
+        public float explosionRadius;
+    }
+
+    [SerializeField] int maxHealth = 100;
+    private int currentHealth;
+    private float explosionForce;
+    private float explosionRadius;
+
+    void Awake()
+    {
+        currentHealth = maxHealth;
+    }
+
+    public void Damage(int damageAmount, BaseAction baseAction)
+    {
+        currentHealth -= damageAmount;
+
+        if(currentHealth < 0)
+        {
+            currentHealth = 0;
+        }
+        if(currentHealth == 0)
+        {
+            switch (baseAction)
+            {
+                
+                case ShootAction:
+                explosionForce = 300f;
+                explosionRadius = 10f;
+                break;
+
+
+            }
+
+            Die();
+        }
+
+        print("CurentHealth: " + currentHealth);
+    }
+
+    private void Die()
+    {
+        OnDeath?.Invoke(this, EventArgs.Empty);
+        OnDeathRagdoll?.Invoke(this, new OnDeathRagdollEventArgs
+        {
+            explosionForce = this.explosionForce,
+            explosionRadius = this.explosionRadius
+        });
+    }
+
+
+}
