@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,6 +7,7 @@ public class LevelGrid : MonoBehaviour
     [SerializeField] private Transform gridDebugObjectPrefab;
     private GridSystem gridSystem;
     public static LevelGrid Instance {get; private set;}
+    public event EventHandler OnUnitMoveChange;
     private void Awake()
     {
         if(Instance == null)
@@ -44,6 +46,8 @@ public class LevelGrid : MonoBehaviour
     {
         RemoveUnitAtGridPosition(fromGridPosition,unit);
         AddUnitAtGridPosition(toGridPosition,unit);
+
+        OnUnitMoveChange?.Invoke(this, EventArgs.Empty);
     }
 
     public bool HasAnyUnitOnGridPosition(GridPosition gridPosition)

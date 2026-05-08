@@ -299,6 +299,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridSystemVisual
   gridSystemVisualPrefab: {fileID: 3083574391264827266, guid: de39ec15129230446ba48361230f144b, type: 3}
+  gridVisualTypeMaterialList:
+  - gridVisualType: 0
+    material: {fileID: 2100000, guid: 9396890a71a44bd4ca4a1930aeb787c5, type: 2}
+  - gridVisualType: 1
+    material: {fileID: 2100000, guid: bdb82beb6b0bf5f49abe22a91347c11b, type: 2}
+  - gridVisualType: 2
+    material: {fileID: 2100000, guid: 5505bafa62ed2de4f940f359736c192f, type: 2}
+  - gridVisualType: 4
+    material: {fileID: 2100000, guid: a6622388cffe2b147a2e053db9717c4c, type: 2}
+  - gridVisualType: 3
+    material: {fileID: 2100000, guid: 3c6ad8412b320ec4797d52b5201b9d33, type: 2}
 --- !u!4 &96149233
 Transform:
   m_ObjectHideFlags: 0
@@ -1589,7 +1600,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2547232369155787932, guid: cbf87051d0965294581a04e36acbbea5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2547232369155787932, guid: cbf87051d0965294581a04e36acbbea5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1839,6 +1850,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 735127978}
     m_Modifications:
+    - target: {fileID: 2676544408475352110, guid: dcf9471076fc940438b960683a8472b3, type: 3}
+      propertyPath: actionPointCost
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2676544408475352110, guid: dcf9471076fc940438b960683a8472b3, type: 3}
+      propertyPath: actionPointsCost
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3253201845066888645, guid: dcf9471076fc940438b960683a8472b3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4
@@ -3200,6 +3219,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 735127978}
     m_Modifications:
+    - target: {fileID: 2676544408475352110, guid: dcf9471076fc940438b960683a8472b3, type: 3}
+      propertyPath: actionPointCost
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2676544408475352110, guid: dcf9471076fc940438b960683a8472b3, type: 3}
+      propertyPath: actionPointsCost
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3253201845066888645, guid: dcf9471076fc940438b960683a8472b3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

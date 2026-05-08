@@ -12,6 +12,7 @@ public class Unit : MonoBehaviour
     private LevelGrid levelGrid;
     private MoveAction moveAction;
     private SpinAction spinAction;
+    private ShootAction shootAction;
     private BaseAction[] baseActionArray;
     private int currentActionPoints;
     private TurnSystem turnSystem;
@@ -20,6 +21,7 @@ public class Unit : MonoBehaviour
     void Awake()
     {
         InitalizeUnitValue();
+        
     }
     void Start()
     {
@@ -31,6 +33,7 @@ public class Unit : MonoBehaviour
     {
         moveAction = GetComponent<MoveAction>();
         spinAction = GetComponent<SpinAction>();
+        shootAction = GetComponent<ShootAction>();
         baseActionArray = GetComponents<BaseAction>();
         healthSystem = GetComponent<HealthSystem>();
         currentActionPoints = maxAtionPoints;
@@ -58,6 +61,11 @@ public class Unit : MonoBehaviour
     public SpinAction GetSpinAction()
     {
         return spinAction;
+    }
+
+    public ShootAction GetShootAction()
+    {
+        return shootAction;
     }
 
     public BaseAction[] GetBaseActionArray()
@@ -88,6 +96,11 @@ public class Unit : MonoBehaviour
     public int GetCurrentActionPoints()
     {
         return currentActionPoints;
+    }
+
+    public int GetBaseActionCost(BaseAction baseAction)
+    {
+       return baseAction.GetActionPointsCost();
     }
 
     public bool IsEnemy()

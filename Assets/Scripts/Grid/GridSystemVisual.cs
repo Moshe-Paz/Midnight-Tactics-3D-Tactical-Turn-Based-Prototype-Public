@@ -1,9 +1,26 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class GridSystemVisual : MonoBehaviour
 {
     [SerializeField] Transform gridSystemVisualPrefab;
+
+    [Serializable] public struct GridVisualTypeMaterial
+    {
+        public GridVisualType gridVisualType;
+        public Material material;
+    }
+    public enum GridVisualType
+    {
+        White,
+        Blue,
+        Red,
+        RedSoft,
+        Yellow
+    }
+
+    [SerializeField] private List<GridVisualTypeMaterial> gridVisualTypeMaterialList;
 
     private GridSystemVisualSingle[,] gridSystemVisualSingleArray;
 
@@ -14,11 +31,9 @@ public class GridSystemVisual : MonoBehaviour
     {
         levelGrid = LevelGrid.Instance;
         unitActionSystem = UnitActionSystem.Instance;
+        unitActionSystem.OnSelectedActionChanged += UnitActionSystem_OnSelectedActionChanged;
+        levelGrid.OnUnitMoveChange += LevelGrid_OnUnitMoveChange;
         SetGridSystemVisual();
-    }
-
-    void Update()
-    {
         UpdateGridVisual();
     }
 
@@ -59,11 +74,40 @@ public class GridSystemVisual : MonoBehaviour
         }
     }
 
-    public void ShowGridPositionList(List<GridPosition> gridPositionlist)
+    private void ShowGridPositionRange(GridPosition gridPosition, int range, GridVisualType gridVisualType)
+    {
+        List<GridPosition> gridPositionList = new List<GridPosition>();
+        for(int x = -range; x<=range; x++)
+        {
+            for (int z = -range; z <= range; z++)
+            {
+                GridPosition testGridPosition = gridPosition + new GridPosition(x,z);
+                if (!levelGrid.IsValidGridPosition(testGridPosition))
+                {
+                    // check if the testGridPosition inside the grid bounds
+                    continue;
+                }
+
+                int testDistance = Mathf.Abs(x) + Mathf.Abs(z);
+                if(testDistance > range)
+                {
+                    // set the Shoot range from square to dimond shape
+                    continue;
+                }
+
+                gridPositionList.Add(testGridPosition);
+
+            }
+        }
+
+        ShowGridPositionList(gridPositionList,gridVisualType);
+    }
+
+    public void ShowGridPositionList(List<GridPosition> gridPositionlist, GridVisualType gridVisualType)
     {
         foreach(GridPosition gridPosition in gridPositionlist)
         {
-            gridSystemVisualSingleArray[gridPosition.x,gridPosition.z].Show();
+            gridSystemVisualSingleArray[gridPosition.x,gridPosition.z].Show(GetGridVisualTypeMaterial(gridVisualType));
         }
     }
 
@@ -71,7 +115,50 @@ public class GridSystemVisual : MonoBehaviour
     {
         HideAllGridPosition();
 
+        Unit selectedUnit = unitActionSystem.GetSelectedUnit();
+        GridPosition selectedUnitGridPosition = selectedUnit.GetUnitGridPosition();
         BaseAction selectedAction = unitActionSystem.GetSelectedAction();
-        ShowGridPositionList(selectedAction.GetValidActionGridPositionList());
+
+        GridVisualType gridVisualType;
+
+        switch (selectedAction)
+        {
+            default:
+            case MoveAction moveAction:
+                gridVisualType = GridVisualType.White;
+            break;
+            case SpinAction spinAction:
+                gridVisualType = GridVisualType.Blue;
+            break;
+            case ShootAction shootAction:
+                gridVisualType = GridVisualType.Red;
+                int unitActionRange = shootAction.GetShootRange();
+                ShowGridPositionRange(selectedUnitGridPosition,unitActionRange,GridVisualType.RedSoft);
+            break;
+        }
+
+        ShowGridPositionList(selectedAction.GetValidActionGridPositionList(),gridVisualType);
+    }
+
+    private void UnitActionSystem_OnSelectedActionChanged(object sender, EventArgs empty)
+    {
+        UpdateGridVisual();
+    }
+    private void LevelGrid_OnUnitMoveChange(object sender, EventArgs empty)
+    {
+        UpdateGridVisual();
+    }
+
+    private Material GetGridVisualTypeMaterial(GridVisualType gridVisualType)
+    {
+        foreach(GridVisualTypeMaterial gridVisualTypeMaterial in gridVisualTypeMaterialList)
+        {
+            if(gridVisualTypeMaterial.gridVisualType == gridVisualType)
+            {
+                return gridVisualTypeMaterial.material;
+            }
+        }
+        Debug.LogError("Could not find GridVisualTypeMaterial for GridVisualType " + gridVisualType);
+        return null;
     }
 }

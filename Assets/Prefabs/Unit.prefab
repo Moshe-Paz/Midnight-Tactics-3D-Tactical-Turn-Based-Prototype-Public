@@ -427,12 +427,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd08ee3bf26db9f429b3649485566932, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveAction
-  actionName: 
-  actionPointsCost: 0
   targetPosition: {x: 0, y: 0, z: 0}
   moveSpeed: 4
   rotateSpeed: 20
   maxMoveDistance: 4
+  actionPointCost: 2
 --- !u!114 &5079267333362345611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,8 +444,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7bc2674fd52b0f4489f0ecf03562809a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpinAction
-  actionName: 
-  actionPointsCost: 0
 --- !u!114 &5969719354846030317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -459,8 +456,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e54a2d5ab44d6db428bafed0d14b1542, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootAction
-  actionName: 
-  actionPointsCost: 0
   aimingStateTimer: 1
   shootingStateTimer: 0.1
   cooloffStateTimer: 0.5

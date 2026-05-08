@@ -164,4 +164,9 @@ public class ShootAction : BaseAction
 
         ActionStart(onActionComplete);
     }
+
+    public int GetShootRange()
+    {
+        return maxShootDistance;
+    }
 }

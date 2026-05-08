@@ -7,8 +7,8 @@ public abstract class BaseAction : MonoBehaviour
     protected bool isActive;
     protected Unit unit;
     protected Action onActionComplete;
-    [SerializeField] protected String actionName;
-    [SerializeField] protected int actionPointsCost;
+    protected String actionName;
+    protected int actionPointsCost;
 
     public static event EventHandler OnAnyActionStarted;
     public static event EventHandler OnAnyActionCompleted;

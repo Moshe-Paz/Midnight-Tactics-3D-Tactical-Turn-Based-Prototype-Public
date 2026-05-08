@@ -9,6 +9,8 @@ public class MoveAction : BaseAction
     [SerializeField] private float rotateSpeed = 20f;
     [SerializeField] int maxMoveDistance = 4;
 
+    private LevelGrid levelGrid;
+
     /// <summary>
     /// Event to controll Unit Move animation, send bool for the IsWalking.
     /// </summary>
@@ -23,11 +25,12 @@ public class MoveAction : BaseAction
     void Start()
     {
         targetPosition = transform.position;
+        levelGrid = LevelGrid.Instance;
     }
 
     public override void TakeAction(GridPosition targetPosition,Action onActionComplete)
     {
-        this.targetPosition = LevelGrid.Instance.GetWorldPosition(targetPosition);
+        this.targetPosition = levelGrid.GetWorldPosition(targetPosition);
         OnMoveAnimation?.Invoke(this,true);
         ActionStart(onActionComplete);
     }
@@ -51,15 +54,13 @@ public class MoveAction : BaseAction
         else
         {
             transform.position = targetPosition;
-
-            LevelGrid levelGrid = unit.GetUnitLevelGrid();
             GridPosition gridPosition  = unit.GetUnitGridPosition();
 
             GridPosition newGridPosition = levelGrid.GetGridPosition(transform.position);
             if(newGridPosition != gridPosition)
             {
-            levelGrid.UnitMovedGridPosition(unit,gridPosition,newGridPosition);
             unit.SetUnitGridPosition(newGridPosition);
+            levelGrid.UnitMovedGridPosition(unit,gridPosition,newGridPosition);
             }
 
             OnMoveAnimation?.Invoke(this,false);
@@ -71,8 +72,7 @@ public class MoveAction : BaseAction
     {
         List<GridPosition> validGridPositionList = new List<GridPosition>();
         GridPosition unitGridPosition = unit.GetUnitGridPosition();
-        LevelGrid levelGrid = unit.GetUnitLevelGrid();
-
+        
         for (int x = -maxMoveDistance; x < maxMoveDistance; x++)
         {
             for (int z = -maxMoveDistance; z < maxMoveDistance; z++)
