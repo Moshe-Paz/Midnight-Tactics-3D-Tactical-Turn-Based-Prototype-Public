@@ -27,10 +27,9 @@ public class MoveAction : BaseAction
 
     public override void TakeAction(GridPosition targetPosition,Action onActionComplete)
     {
-        ActionStart(onActionComplete);
         this.targetPosition = LevelGrid.Instance.GetWorldPosition(targetPosition);
-
         OnMoveAnimation?.Invoke(this,true);
+        ActionStart(onActionComplete);
     }
 
     void Update()

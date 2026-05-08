@@ -19,8 +19,8 @@ public class SpinAction : BaseAction
     }
     public override void TakeAction(GridPosition gridPosition, Action onActionComplete)
     {
-        ActionStart(onActionComplete);
         totalSpingAmount = 0f;
+        ActionStart(onActionComplete);
     }
 
     private void HandleSpin()

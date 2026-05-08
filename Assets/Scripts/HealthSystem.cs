@@ -33,12 +33,12 @@ public class HealthSystem : MonoBehaviour
         }
 
         OnDamged?.Invoke(this, EventArgs.Empty);
-        
+
         if(currentHealth == 0)
         {
             switch (baseAction)
             {
-                case ShootAction:
+                case ShootAction shootAction:
                 explosionForce = 300f;
                 explosionRadius = 10f;
                 break;

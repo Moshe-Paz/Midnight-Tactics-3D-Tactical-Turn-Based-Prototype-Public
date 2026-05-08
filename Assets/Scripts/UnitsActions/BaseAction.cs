@@ -10,6 +10,9 @@ public abstract class BaseAction : MonoBehaviour
     [SerializeField] protected String actionName;
     [SerializeField] protected int actionPointsCost;
 
+    public static event EventHandler OnAnyActionStarted;
+    public static event EventHandler OnAnyActionCompleted;
+
     protected virtual void Awake()
     {
         unit = GetComponent<Unit>();
@@ -18,6 +21,7 @@ public abstract class BaseAction : MonoBehaviour
 
     public String GetActionName() => actionName;
     public int GetActionPointsCost() => actionPointsCost;
+    public Unit GetUnit() => unit;
     public virtual bool IsValidActionGridPosition(GridPosition gridPosition)
     {
         List<GridPosition> validGridPosition = GetValidActionGridPositionList();
@@ -33,6 +37,8 @@ public abstract class BaseAction : MonoBehaviour
     {
         this.onActionComplete = onActionComplete;
         isActive = true;
+
+        OnAnyActionStarted?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
@@ -43,6 +49,8 @@ public abstract class BaseAction : MonoBehaviour
     {
         isActive = false;
         onActionComplete();
+
+        OnAnyActionCompleted?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
