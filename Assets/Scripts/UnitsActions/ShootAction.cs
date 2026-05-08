@@ -16,6 +16,7 @@ public class ShootAction : BaseAction
     [SerializeField] float shootingStateTimer = 0.1f;
     [SerializeField] float cooloffStateTimer = 0.5f;
     [SerializeField] float shootRotateToTargetTime = 0.1f;
+    [SerializeField] int damageAmount = 40;
 
     public event EventHandler OnShootAnimation;
 
@@ -98,7 +99,7 @@ public class ShootAction : BaseAction
     private void Shoot()
     {
         OnShootAnimation?.Invoke(this, EventArgs.Empty);
-        targetUnit.Damage();
+        targetUnit.Damage(damageAmount);
     }
 
     public Unit GetTargetUnit()

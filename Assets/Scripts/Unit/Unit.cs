@@ -14,6 +14,7 @@ public class Unit : MonoBehaviour
     private BaseAction[] baseActionArray;
     private int currentActionPoints;
     private TurnSystem turnSystem;
+    private HealthSystem healthSystem;
 
     void Awake()
     {
@@ -30,6 +31,7 @@ public class Unit : MonoBehaviour
         moveAction = GetComponent<MoveAction>();
         spinAction = GetComponent<SpinAction>();
         baseActionArray = GetComponents<BaseAction>();
+        healthSystem = GetComponent<HealthSystem>();
         currentActionPoints = maxAtionPoints;
     }
 
@@ -44,6 +46,7 @@ public class Unit : MonoBehaviour
     {
         turnSystem = TurnSystem.Instance;
         turnSystem.OnTrunChange += TurnSystem_OnTrunChange;
+        healthSystem.OnDeath += HealthSystem_OnDeath;
     }
 
     public MoveAction GetMoveAction()
@@ -140,9 +143,14 @@ public class Unit : MonoBehaviour
         
     }
 
-    public void Damage()
+    private void HealthSystem_OnDeath(object sender, EventArgs empty)
     {
-        print("Unit " + transform + " Took damage");
+        levelGrid.RemoveUnitAtGridPosition(gridPosition, this);
+        Destroy(gameObject);
+    }
+    public void Damage(int damageAmount)
+    {
+        healthSystem.Damage(damageAmount);
     }
 
     

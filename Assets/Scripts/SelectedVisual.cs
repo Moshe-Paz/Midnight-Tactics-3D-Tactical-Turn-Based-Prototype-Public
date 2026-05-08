@@ -16,7 +16,7 @@ public class SelectedVisual : MonoBehaviour
     void Start()
     {
         unitActionSystem = UnitActionSystem.Instance;
-        unitActionSystem.OnSelectedUnitChanged+=UnitActionSystem_OnSelectedUnitChanged;
+        unitActionSystem.OnSelectedUnitChanged += UnitActionSystem_OnSelectedUnitChanged;
         UpdateVisual();
     }
 
@@ -35,5 +35,10 @@ public class SelectedVisual : MonoBehaviour
         {
             meshRenderer.enabled = false;
         }
+    }
+
+    private void OnDestroy()
+    {
+        unitActionSystem.OnSelectedUnitChanged -= UnitActionSystem_OnSelectedUnitChanged;
     }
 }
