@@ -86,7 +86,6 @@ public class EnemyAI : MonoBehaviour
 
     private bool TryTakeEnemyAIAction(Action onEnemyAIActionComplete)
     {
-        print("Take Enemy Action");
         foreach (Unit unit in UnitManager.Instance.GetEnemyUnitList())
         {
             if (TryTakeEnemyUnitAIAction(unit, onEnemyAIActionComplete))
