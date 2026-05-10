@@ -8,11 +8,12 @@ public class Unit : MonoBehaviour
     [SerializeField] private int maxAtionPoints = 2;
     [SerializeField] bool isEnemy;
     public static event EventHandler OnAnyActionPointsChanged;
+    public static event EventHandler OnAnyUnitSpawned;
+    public static event EventHandler OnAnyUnitDead;
     public event EventHandler OnActionPointsChangedUI;
     private LevelGrid levelGrid;
     private MoveAction moveAction;
     private SpinAction spinAction;
-    private ShootAction shootAction;
     private BaseAction[] baseActionArray;
     private int currentActionPoints;
     private TurnSystem turnSystem;
@@ -33,7 +34,6 @@ public class Unit : MonoBehaviour
     {
         moveAction = GetComponent<MoveAction>();
         spinAction = GetComponent<SpinAction>();
-        shootAction = GetComponent<ShootAction>();
         baseActionArray = GetComponents<BaseAction>();
         healthSystem = GetComponent<HealthSystem>();
         currentActionPoints = maxAtionPoints;
@@ -51,21 +51,17 @@ public class Unit : MonoBehaviour
         turnSystem = TurnSystem.Instance;
         turnSystem.OnTrunChange += TurnSystem_OnTrunChange;
         healthSystem.OnDeath += HealthSystem_OnDeath;
+
+        OnAnyUnitSpawned?.Invoke(this, EventArgs.Empty);
     }
 
     public MoveAction GetMoveAction()
     {
         return moveAction;
     }
-
     public SpinAction GetSpinAction()
     {
         return spinAction;
-    }
-
-    public ShootAction GetShootAction()
-    {
-        return shootAction;
     }
 
     public BaseAction[] GetBaseActionArray()
@@ -163,6 +159,8 @@ public class Unit : MonoBehaviour
     {
         levelGrid.RemoveUnitAtGridPosition(gridPosition, this);
         Destroy(gameObject);
+
+        OnAnyUnitDead?.Invoke(this, EventArgs.Empty);
     }
     public void Damage(int damageAmount, BaseAction baseAction)
     {
