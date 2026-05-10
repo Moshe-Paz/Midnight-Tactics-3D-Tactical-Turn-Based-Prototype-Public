@@ -14,6 +14,7 @@ public class Unit : MonoBehaviour
     private LevelGrid levelGrid;
     private MoveAction moveAction;
     private SpinAction spinAction;
+    private ShootAction shootAction;
     private BaseAction[] baseActionArray;
     private int currentActionPoints;
     private TurnSystem turnSystem;
@@ -34,6 +35,7 @@ public class Unit : MonoBehaviour
     {
         moveAction = GetComponent<MoveAction>();
         spinAction = GetComponent<SpinAction>();
+        shootAction = GetComponent<ShootAction>();
         baseActionArray = GetComponents<BaseAction>();
         healthSystem = GetComponent<HealthSystem>();
         currentActionPoints = maxAtionPoints;
@@ -54,6 +56,10 @@ public class Unit : MonoBehaviour
 
         OnAnyUnitSpawned?.Invoke(this, EventArgs.Empty);
     }
+    public int GetMaxActionPoints()
+    {
+        return maxAtionPoints;
+    }
 
     public MoveAction GetMoveAction()
     {
@@ -62,6 +68,10 @@ public class Unit : MonoBehaviour
     public SpinAction GetSpinAction()
     {
         return spinAction;
+    }
+    public ShootAction GetShootAction()
+    {
+        return shootAction;
     }
 
     public BaseAction[] GetBaseActionArray()
@@ -119,7 +129,7 @@ public class Unit : MonoBehaviour
         }
     }
     
-    private bool CanSpendActionPointsToTakeAction(int actionPointCost)
+    public bool CanSpendActionPointsToTakeAction(int actionPointCost)
     {
         if(currentActionPoints >= actionPointCost)
         {
@@ -165,6 +175,11 @@ public class Unit : MonoBehaviour
     public void Damage(int damageAmount, BaseAction baseAction)
     {
         healthSystem.Damage(damageAmount,baseAction);
+    }
+
+    public float GetHealthNormalized()
+    {
+        return healthSystem.GetHealthNormalized();
     }
 
     

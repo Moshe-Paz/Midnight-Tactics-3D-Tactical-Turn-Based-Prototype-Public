@@ -77,4 +77,44 @@ public abstract class BaseAction : MonoBehaviour
     /// </summary>  
     public abstract List<GridPosition> GetValidActionGridPositionList();
 
+/// <summary>
+/// Used to return the best Enemy AI action, based on score system 
+/// </summary>
+/// <returns> Enemy AI action for the enemy unit</returns>
+    public EnemyAIAction GetBestEnemyAIAction()
+    {
+        List<EnemyAIAction> enemyAIActionList = new List<EnemyAIAction>();
+
+        List<GridPosition> validActionGridPositionList = GetValidActionGridPositionList();
+        
+        
+        foreach (GridPosition gridPosition in validActionGridPositionList)
+        {
+            EnemyAIAction enemyAIAction = GetEnemyAIAction(gridPosition);
+            enemyAIActionList.Add(enemyAIAction);
+        }
+        
+
+        if(enemyAIActionList.Count > 0)
+        {
+            // sort the list based on actionValue, the best one will be on index 0
+            enemyAIActionList.Sort((EnemyAIAction a, EnemyAIAction b) => b.actionValue - a.actionValue);
+
+            return enemyAIActionList[0];
+        }
+        else
+        {
+            // no possible Enemy AI actions
+            return null;
+        }
+
+    }
+
+/// <summary>
+/// Used to set the data for each action so the Enemy AI could calculate the best action he can make
+/// </summary>
+/// <param name="gridPosition">the the grid position for the action </param>
+/// <returns>the enemy AI action for the enemy to use </returns>
+    public abstract EnemyAIAction GetEnemyAIAction(GridPosition gridPosition);
+
 }

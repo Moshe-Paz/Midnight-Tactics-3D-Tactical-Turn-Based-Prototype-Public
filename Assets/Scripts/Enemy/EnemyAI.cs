@@ -107,17 +107,49 @@ public class EnemyAI : MonoBehaviour
 /// <returns>retun bool if can take action</returns>
     private bool TryTakeEnemyUnitAIAction(Unit enemyUnit, Action onEnemyAIActionComplete)
     {
-        SpinAction spinAction = enemyUnit.GetSpinAction();
+        EnemyAIAction bestEnemyAIAction = null;
+        BaseAction bestBaseAction = null;
 
-        GridPosition actionGridPosition = enemyUnit.GetUnitGridPosition();
-        if (spinAction.IsValidActionGridPosition(actionGridPosition) 
-            && enemyUnit.TrySpendActionPointsToTakeAction(spinAction))
+        // cycle throw all the actions the enemy can take
+        foreach (BaseAction baseAction in enemyUnit.GetBaseActionArray())
         {
-            print("SpinAction");
-            spinAction.TakeAction(actionGridPosition,onEnemyAIActionComplete);
-            return true;
+            // test if the enemy have the action points to take an action
+            if (!enemyUnit.CanSpendActionPointsToTakeAction(baseAction.GetActionPointsCost()))
+            {
+                // Enemy cannot afford this action
+                continue;
+            }
+            // if its the first action we set it as the best one
+            if(bestEnemyAIAction == null)
+            {
+                bestEnemyAIAction = baseAction.GetBestEnemyAIAction();
+                bestBaseAction = baseAction;
+            }
+            // if its not the first action, we check each one is the best based on the action score
+            else
+            {
+                EnemyAIAction testEnemyAIAction = baseAction.GetBestEnemyAIAction();
+                if (testEnemyAIAction != null)
+                {
+                    if(testEnemyAIAction.actionValue > bestEnemyAIAction.actionValue)
+                    {
+                        bestEnemyAIAction = testEnemyAIAction;
+                        bestBaseAction = baseAction;
+                    }
+                }
+
+            }
         }
 
-        return false;
+        // the enemy have the best Action and he can spent action points to use it
+        if(bestEnemyAIAction !=null && enemyUnit.TrySpendActionPointsToTakeAction(bestBaseAction))
+        {
+            bestBaseAction.TakeAction(bestEnemyAIAction.gridPosition,onEnemyAIActionComplete);
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }

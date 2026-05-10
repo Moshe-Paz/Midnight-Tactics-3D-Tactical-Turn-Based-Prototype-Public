@@ -109,8 +109,13 @@ public class ShootAction : BaseAction
 
     public override List<GridPosition> GetValidActionGridPositionList()
     {
-        List<GridPosition> validGridPositionList = new List<GridPosition>();
         GridPosition unitGridPosition = unit.GetUnitGridPosition();
+        return GetValidActionGridPositionList(unitGridPosition);
+    }
+
+    public List<GridPosition> GetValidActionGridPositionList(GridPosition unitGridPosition)
+    {
+        List<GridPosition> validGridPositionList = new List<GridPosition>();
         LevelGrid levelGrid = unit.GetUnitLevelGrid();
 
         for (int x = -maxShootDistance; x < maxShootDistance; x++)
@@ -150,7 +155,6 @@ public class ShootAction : BaseAction
             }
         }
 
-
         return validGridPositionList;
     }
 
@@ -168,5 +172,30 @@ public class ShootAction : BaseAction
     public int GetShootRange()
     {
         return maxShootDistance;
+    }
+
+/// <summary>
+/// Gives the amount of target to Shoot at given gridPosition,
+/// used for the enemy AI moveAction, so the enemy will move to a grid position where we can shoot at the player Unit
+/// </summary>
+/// <param name="gridPosition">the target grid Position to check</param>
+/// <returns>number of target on a grid position</returns>
+    public int GetTargetCountAtPosition(GridPosition gridPosition)
+    {
+        return GetValidActionGridPositionList(gridPosition).Count;
+    }
+
+    public override EnemyAIAction GetEnemyAIAction(GridPosition gridPosition)
+    {
+        Unit targetUnit = LevelGrid.Instance.GetUnitAtGridPosition(gridPosition);
+        float targetUnitHealthNormalized = targetUnit.GetHealthNormalized();
+        // set the lowest health target as the highes score
+        int targetUnitHealth = Mathf.RoundToInt((1 - targetUnitHealthNormalized) * 100);
+
+        return new EnemyAIAction
+        {
+            gridPosition = gridPosition,
+            actionValue = 100 + targetUnitHealth,
+        };
     }
 }

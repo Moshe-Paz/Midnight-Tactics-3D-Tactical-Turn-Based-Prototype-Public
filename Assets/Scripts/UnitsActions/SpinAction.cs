@@ -8,7 +8,7 @@ public class SpinAction : BaseAction
 
     public override void InitializeAwakeActionData()
     {
-        actionPointsCost = 1;
+        actionPointsCost = unit.GetMaxActionPoints();
         actionName = "Spin";
     }
 
@@ -43,6 +43,15 @@ public class SpinAction : BaseAction
         return new List<GridPosition>
         {
             unitGridPosition
+        };
+    }
+
+    public override EnemyAIAction GetEnemyAIAction(GridPosition gridPosition)
+    {
+        return new EnemyAIAction
+        {
+            gridPosition = gridPosition,
+            actionValue = 0,
         };
     }
 

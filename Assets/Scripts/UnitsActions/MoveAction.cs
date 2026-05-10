@@ -18,7 +18,7 @@ public class MoveAction : BaseAction
 
     public override void InitializeAwakeActionData()
     {
-        actionPointsCost = 2;
+        actionPointsCost = 1;
         actionName = "Move";
     }
 
@@ -101,9 +101,22 @@ public class MoveAction : BaseAction
                 validGridPositionList.Add(testGridPosition);
             }
         }
-
         return validGridPositionList;
     }
 
+
+    public override EnemyAIAction GetEnemyAIAction(GridPosition gridPosition)
+    {
+        ShootAction shootAction = unit.GetShootAction();
+        int targetCountAtGridPosition = shootAction.GetTargetCountAtPosition(gridPosition);
+        return new EnemyAIAction
+        {
+            gridPosition = gridPosition,
+            // if there is a position with one target the score will be 10,
+            // if there is a position with two targets the score will be 20
+            // this way the enemy will choose the grid position with more targets 
+            actionValue = targetCountAtGridPosition * 10,
+        };
+    }
 
 }
