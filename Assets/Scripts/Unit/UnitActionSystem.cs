@@ -98,7 +98,7 @@ public class UnitActionSystem : MonoBehaviour
     private void SetSelectedUnit(Unit unit)
     {
         selectedUnit = unit;
-        SetSelectedAction(unit.GetMoveAction());
+        SetSelectedAction(unit.GetAction<MoveAction>());
 
         // check there is no null ( there is a supscribe to the event) if there is fire the event
         OnSelectedUnitChanged?.Invoke(this,EventArgs.Empty);

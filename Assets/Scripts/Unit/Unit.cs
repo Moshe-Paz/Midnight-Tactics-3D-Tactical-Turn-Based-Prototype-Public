@@ -12,9 +12,6 @@ public class Unit : MonoBehaviour
     public static event EventHandler OnAnyUnitDead;
     public event EventHandler OnActionPointsChangedUI;
     private LevelGrid levelGrid;
-    private MoveAction moveAction;
-    private SpinAction spinAction;
-    private ShootAction shootAction;
     private BaseAction[] baseActionArray;
     private int currentActionPoints;
     private TurnSystem turnSystem;
@@ -33,9 +30,6 @@ public class Unit : MonoBehaviour
 
     private void InitalizeUnitValue()
     {
-        moveAction = GetComponent<MoveAction>();
-        spinAction = GetComponent<SpinAction>();
-        shootAction = GetComponent<ShootAction>();
         baseActionArray = GetComponents<BaseAction>();
         healthSystem = GetComponent<HealthSystem>();
         currentActionPoints = maxAtionPoints;
@@ -61,17 +55,16 @@ public class Unit : MonoBehaviour
         return maxAtionPoints;
     }
 
-    public MoveAction GetMoveAction()
+    public T GetAction<T>() where T : BaseAction
     {
-        return moveAction;
-    }
-    public SpinAction GetSpinAction()
-    {
-        return spinAction;
-    }
-    public ShootAction GetShootAction()
-    {
-        return shootAction;
+        foreach (BaseAction baseAction in baseActionArray)
+        {
+            if(baseAction is T)
+            {
+                return (T)baseAction;
+            }
+        }
+        return null;
     }
 
     public BaseAction[] GetBaseActionArray()
