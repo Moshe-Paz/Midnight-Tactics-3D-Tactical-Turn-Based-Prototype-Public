@@ -4,24 +4,24 @@ using UnityEngine;
 public class GridDebugObject : MonoBehaviour
 {
     [SerializeField] TextMeshPro textMeshPro;
-    private GridObject gridObject;
+    private object gridObject;
 
     void Awake()
     {
         textMeshPro = GetComponentInChildren<TextMeshPro>();
     }
 
-    void Update()
+    protected virtual void Update()
     {
         SetGridDebugText();
     }
 
-    public void SetGridObject(GridObject gridObject)
+    public virtual void SetGridObject(object gridObject)
     {
         this.gridObject = gridObject;
     }
 
-    private void SetGridDebugText()
+    public virtual void SetGridDebugText()
     {
         textMeshPro.text = gridObject.ToString();
     }

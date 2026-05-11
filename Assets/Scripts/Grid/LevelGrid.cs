@@ -21,7 +21,7 @@ public class LevelGrid : MonoBehaviour
 
         gridSystem = new GridSystem<GridObject>(10,10,2f,
             (GridSystem<GridObject> g,GridPosition gridPosition) => new GridObject(g, gridPosition));
-        gridSystem.CreateDebugObject(gridDebugObjectPrefab);
+        //gridSystem.CreateDebugObject(gridDebugObjectPrefab);
     }
 
 
@@ -67,5 +67,6 @@ public class LevelGrid : MonoBehaviour
     public bool IsValidGridPosition(GridPosition gridPosition) => gridSystem.IsValidGridPosition(gridPosition);
     public int GetWidth() => gridSystem.GetWidth();
     public int GetHeight() => gridSystem.GetHeight();
+    public float GetCellSize() => gridSystem.GetCellSize();
 
 }
