@@ -1,15 +1,18 @@
 using System;
 using System.Collections.Generic;
+using NUnit.Framework.Internal;
 using UnityEngine;
 
 public class MoveAction : BaseAction
 {
-    [SerializeField] private Vector3 targetPosition;
+    [SerializeField] private List<Vector3> positionList;
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private float rotateSpeed = 20f;
     [SerializeField] int maxMoveDistance = 4;
 
     private LevelGrid levelGrid;
+    private Pathfinding pathfinding;
+    private int currentPositionIndex;
 
     /// <summary>
     /// Event to controll Unit Move animation, send bool for the IsWalking.
@@ -24,13 +27,21 @@ public class MoveAction : BaseAction
 
     void Start()
     {
-        targetPosition = transform.position;
         levelGrid = LevelGrid.Instance;
+        pathfinding = Pathfinding.Instance;
     }
 
     public override void TakeAction(GridPosition targetPosition,Action onActionComplete)
     {
-        this.targetPosition = levelGrid.GetWorldPosition(targetPosition);
+        List<GridPosition> pathGridPositionList = pathfinding.FindPath(unit.GetUnitGridPosition(),targetPosition, out int pathLength);
+        currentPositionIndex =0;
+        positionList = new List<Vector3>();
+
+        foreach (GridPosition pathGridPosition in pathGridPositionList)
+        {
+            positionList.Add(levelGrid.GetWorldPosition(pathGridPosition));
+        }
+
         OnMoveAnimation?.Invoke(this,true);
         ActionStart(onActionComplete);
     }
@@ -44,12 +55,15 @@ public class MoveAction : BaseAction
     private void HandleMovement()
     {
         float stopDistance = .1f;
+        Vector3 targetPosition = positionList[currentPositionIndex];
         if (Vector3.Distance(transform.position, targetPosition) > stopDistance)
         {
-            Vector3 distance = (this.targetPosition - transform.position).normalized;
-            transform.position += Time.deltaTime*moveSpeed*distance;
-
+            
+            Vector3 distance = (targetPosition - transform.position).normalized;
             transform.forward = Vector3.Lerp(transform.forward,distance,Time.deltaTime*rotateSpeed);
+
+            transform.position += Time.deltaTime*moveSpeed*distance;
+            
         }
         else
         {
@@ -62,9 +76,14 @@ public class MoveAction : BaseAction
             unit.SetUnitGridPosition(newGridPosition);
             levelGrid.UnitMovedGridPosition(unit,gridPosition,newGridPosition);
             }
+            
+            currentPositionIndex++;
+            if(currentPositionIndex >= positionList.Count)
+            {
+                OnMoveAnimation?.Invoke(this,false);
+                ActionComplete();
+            }
 
-            OnMoveAnimation?.Invoke(this,false);
-            ActionComplete();
         }
     }
 
@@ -95,6 +114,19 @@ public class MoveAction : BaseAction
                 if (levelGrid.HasAnyUnitOnGridPosition(testGridPosition))
                 {
                     // Grid position have already Unit on itת Grid position occupied
+                    continue;
+                }
+                if (!pathfinding.IsWalkableGridPosition(testGridPosition))
+                {
+                    continue;
+                }
+                if (!pathfinding.HasPath(unitGridPosition, testGridPosition))
+                {
+                    continue;
+                }
+                int pathfindingDistanceMultiplier = 10;
+                if(pathfinding.GetPathLength(unitGridPosition,testGridPosition) > maxMoveDistance * pathfindingDistanceMultiplier)
+                {
                     continue;
                 }
 

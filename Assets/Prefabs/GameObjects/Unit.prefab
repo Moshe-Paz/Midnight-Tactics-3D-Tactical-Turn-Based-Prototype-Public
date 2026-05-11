@@ -427,11 +427,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd08ee3bf26db9f429b3649485566932, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveAction
-  targetPosition: {x: 0, y: 0, z: 0}
+  positionList: []
   moveSpeed: 4
   rotateSpeed: 20
   maxMoveDistance: 4
-  actionPointCost: 2
 --- !u!114 &5079267333362345611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -461,6 +460,9 @@ MonoBehaviour:
   cooloffStateTimer: 0.5
   shootRotateToTargetTime: 20
   damageAmount: 40
+  obstaclesLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1 &7849339496319578734
 GameObject:
   m_ObjectHideFlags: 0

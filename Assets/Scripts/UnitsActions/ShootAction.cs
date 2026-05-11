@@ -17,6 +17,7 @@ public class ShootAction : BaseAction
     [SerializeField] float cooloffStateTimer = 0.5f;
     [SerializeField] float shootRotateToTargetTime = 0.1f;
     [SerializeField] int damageAmount = 40;
+    [SerializeField] LayerMask obstaclesLayerMask;
 
     public event EventHandler OnShootAnimation;
 
@@ -148,6 +149,20 @@ public class ShootAction : BaseAction
                 if (targetUnit.IsEnemy() == unit.IsEnemy())
                 {
                     // the target Unit on the grid is on the same 'team' as the Unit
+                    continue;
+                }
+
+                Vector3 unitWorldPosition = levelGrid.GetWorldPosition(unitGridPosition);
+                Vector3 shootDir = (targetUnit.GetUnitWorldPosition() - unitWorldPosition).normalized;
+                float shootDistance = Vector3.Distance(targetUnit.GetUnitWorldPosition(), unitWorldPosition);
+                float unitShoulderHeight = 1.7f;
+                if(
+                    Physics.Raycast(unitWorldPosition + Vector3.up * unitShoulderHeight,
+                        shootDir,
+                        shootDistance,
+                        obstaclesLayerMask))
+                {
+                    // Blocked by Obstacle
                     continue;
                 }
 
