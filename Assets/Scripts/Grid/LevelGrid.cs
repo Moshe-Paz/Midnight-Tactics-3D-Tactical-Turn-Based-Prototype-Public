@@ -5,6 +5,9 @@ using UnityEngine;
 public class LevelGrid : MonoBehaviour
 {
     [SerializeField] private Transform gridDebugObjectPrefab;
+    [SerializeField] private int width = 10;
+    [SerializeField] private int height = 10;
+    [SerializeField] private float cellSize = 2;
     private GridSystem<GridObject> gridSystem;
     public static LevelGrid Instance {get; private set;}
     public event EventHandler OnUnitMoveChange;
@@ -19,9 +22,14 @@ public class LevelGrid : MonoBehaviour
             Destroy(gameObject);
         }
 
-        gridSystem = new GridSystem<GridObject>(10,10,2f,
+        gridSystem = new GridSystem<GridObject>(width,height,cellSize,
             (GridSystem<GridObject> g,GridPosition gridPosition) => new GridObject(g, gridPosition));
         //gridSystem.CreateDebugObject(gridDebugObjectPrefab);
+    }
+
+    void Start()
+    {
+        Pathfinding.Instance.Setup(width,height,cellSize);
     }
 
 

@@ -6,6 +6,8 @@ public class PathFindingGridDebugObject : GridDebugObject
     [SerializeField] private TextMeshPro gCostText;
     [SerializeField] private TextMeshPro hCostText;
     [SerializeField] private TextMeshPro fCostText;
+    [SerializeField] private SpriteRenderer isWalkableSprite;
+    private bool show = true;
 
     private PathNode pathNode;
     public override void SetGridObject(object gridObject)
@@ -26,5 +28,16 @@ public class PathFindingGridDebugObject : GridDebugObject
         gCostText.text = pathNode.GetGcost().ToString();
         fCostText.text = pathNode.GetFcost().ToString();
         hCostText.text = pathNode.GetHcost().ToString();
+        ShowIsWalkable();
+    }
+
+    private void ShowIsWalkable()
+    {
+        isWalkableSprite.color = pathNode.IsWalkable() ? Color.green: Color.red;
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            show = !show;
+            isWalkableSprite.gameObject.SetActive(show);
+        }
     }
 }

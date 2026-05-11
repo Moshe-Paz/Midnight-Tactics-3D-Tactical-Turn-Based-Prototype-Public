@@ -5,6 +5,7 @@ using UnityEngine;
 public class Pathfinding : MonoBehaviour
 {
     [SerializeField] private Transform gridDebugObjectPrefab;
+    [SerializeField] private LayerMask obstaclesLayerMask;
     public static Pathfinding Instance {get; private set;}
 
     private const int MOVE_STRAIGHT_COST = 10;
@@ -12,7 +13,6 @@ public class Pathfinding : MonoBehaviour
     private int width;
     private int height;
     private float cellSize;
-    private LevelGrid levelGrid;
     private GridSystem<PathNode> gridSystem;
 
     private void Awake()
@@ -26,10 +26,42 @@ public class Pathfinding : MonoBehaviour
             Destroy(gameObject);
         }
 
-        gridSystem = new GridSystem<PathNode>(10,10,2f,
+    }
+
+    public void Setup(int width, int height, float cellSize)
+    {
+        this.width = width;
+        this.height = height;
+        this.cellSize = cellSize;
+
+        gridSystem = new GridSystem<PathNode>(width,height,cellSize,
             (GridSystem<PathNode> g, GridPosition gridPosition) => new PathNode(gridPosition));
 
         gridSystem.CreateDebugObject(gridDebugObjectPrefab);
+
+        SetupWalkableObjects();
+    }
+
+    private void SetupWalkableObjects()
+    {
+        for(int x = 0; x < width; x++)
+        {
+            for (int z = 0; z < height; z++)
+            {
+                GridPosition gridPosition = new GridPosition(x,z);
+                Vector3 worldPosition = LevelGrid.Instance.GetWorldPosition(gridPosition);
+                float raycastOffsetDistance = 5f;
+                if(Physics.Raycast(worldPosition + Vector3.down * raycastOffsetDistance
+                    ,Vector3.up,
+                    raycastOffsetDistance * 2,
+                    obstaclesLayerMask))
+                {
+                    // there is a obstacle on this GridPosition
+                    PathNode pathNode = GetNode(x,z);
+                    pathNode.SetIsWalkable(false);
+                }
+            }
+        }
     }
 
     public List<GridPosition> FindPath(GridPosition startGridPosition, GridPosition endGridPosition)
@@ -74,8 +106,15 @@ public class Pathfinding : MonoBehaviour
 
             foreach (PathNode neighbourNode in GetNeighbourList(currentNode))
             {
+                // check if we already checked the neighbourNode
                 if (closeList.Contains(neighbourNode))
                 {
+                    continue;
+                }
+                // check if the neighbourNode is walkable
+                if (!neighbourNode.IsWalkable())
+                {
+                    closeList.Add(neighbourNode);
                     continue;
                 }
 
