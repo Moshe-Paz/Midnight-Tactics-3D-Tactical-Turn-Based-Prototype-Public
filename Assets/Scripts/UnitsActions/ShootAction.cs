@@ -20,6 +20,7 @@ public class ShootAction : BaseAction
     [SerializeField] LayerMask obstaclesLayerMask;
 
     public event EventHandler OnShootAnimation;
+    public static event EventHandler OnAnyShoot;
 
     float stateTimer;
     private Unit targetUnit;
@@ -100,6 +101,7 @@ public class ShootAction : BaseAction
     private void Shoot()
     {
         OnShootAnimation?.Invoke(this, EventArgs.Empty);
+        OnAnyShoot?.Invoke(this, EventArgs.Empty);
         targetUnit.Damage(damageAmount,this);
     }
 
