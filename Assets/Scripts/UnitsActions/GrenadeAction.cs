@@ -6,7 +6,11 @@ public class GrenadeAction : BaseAction
 {
     [SerializeField] private int maxThrowDistance = 4;
     [SerializeField] private Transform grenadeProjectilePrefab;
+    [SerializeField] private float grenadeRotateToTargetTime = 20f;
     [SerializeField] LayerMask obstaclesLayerMask;
+
+    private GridPosition targetGridPosition;
+    public event EventHandler onGrenadeAction;
     
     public override void InitializeAwakeActionData()
     {
@@ -16,19 +20,37 @@ public class GrenadeAction : BaseAction
     void Update()
     {
         if(!isActive) return;
+        RotateToTarget();
     }
 
 
     public override void TakeAction(GridPosition gridPosition, Action onActionComplete)
+    {
+        targetGridPosition = gridPosition;
+
+        print("Grenade action started");
+        ActionStart(onActionComplete);
+        onGrenadeAction?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void RotateToTarget()
+    {
+        // Rotate to the target for throwing
+        Vector3 targetPosition = LevelGrid.Instance.GetWorldPosition(targetGridPosition);
+        Vector3 aimDir = (targetPosition - unit.GetUnitWorldPosition()).normalized;
+        transform.forward = Vector3.Lerp(transform.forward,
+        aimDir,
+        Time.deltaTime * grenadeRotateToTargetTime); 
+    }
+
+    public void ThrowGrenade()
     {
         Transform grenadeProjectileTransform = Instantiate(grenadeProjectilePrefab,
         unit.GetUnitWorldPosition(),
         Quaternion.identity);
 
         GrenadeProjectile grenadeProjectile = grenadeProjectileTransform.GetComponent<GrenadeProjectile>();
-        grenadeProjectile.Setup(gridPosition,this,OnGrenadeComplete);
-        print("Grenade action started");
-        ActionStart(onActionComplete);
+        grenadeProjectile.Setup(targetGridPosition,this,OnGrenadeComplete);
     }
 
     private void OnGrenadeComplete()

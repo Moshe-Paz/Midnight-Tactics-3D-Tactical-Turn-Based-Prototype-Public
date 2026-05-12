@@ -3,15 +3,18 @@ using UnityEngine;
 
 public class UnitAnimator : MonoBehaviour
 {
+
     [Header("Shooting vars")]
     [SerializeField] Transform bulletProjectilePrefab;
     [SerializeField] Transform firePoint;
 
     private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
     private static readonly int Shoot = Animator.StringToHash("Shoot");
+    private static readonly int GrenadeHash = Animator.StringToHash("Grenade");
     private Animator animator;
     private MoveAction moveAction;
     private ShootAction shootAction;
+    private GrenadeAction grenadeAction;
 
     void Awake()
     {
@@ -26,6 +29,16 @@ public class UnitAnimator : MonoBehaviour
             this.shootAction = shootAction;
             this.shootAction.OnShootAnimation += ShootAction_OnShootAnimation;
         }
+        if(TryGetComponent<GrenadeAction>(out GrenadeAction grenadeAction))
+        {
+            this.grenadeAction = grenadeAction;
+            this.grenadeAction.onGrenadeAction += GrenadeAction_onGrenadeAction;
+        }
+    }
+
+    private void GrenadeAction_onGrenadeAction(object sender, EventArgs empty)
+    {
+        animator.SetTrigger(GrenadeHash);
     }
 
     private void MoveAction_OnMoveAction(object sender, bool IsWalking)

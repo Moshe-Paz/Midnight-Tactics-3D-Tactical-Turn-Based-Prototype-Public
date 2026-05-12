@@ -18,7 +18,8 @@ public class UnitRagdoll : MonoBehaviour
         skinnedMeshRenderer.material = unitMaterial;
 
         MatchAllChildTransforms(originalRootBone,ragdollRootBone);
-        ApplyExplosionToRagdoll(ragdollRootBone,explosionForce, transform.position ,explosionRadius);
+        Vector3 randomDir = new Vector3(Random.Range(-1f,1f),0,Random.Range(-1f,1f));
+        ApplyExplosionToRagdoll(ragdollRootBone,explosionForce, transform.position + randomDir ,explosionRadius);
         ApplyExplosionToProp(explosionForce/3f,unitProps.position,explosionRadius/10f);
     }
 
