@@ -3,26 +3,29 @@ using UnityEngine;
 
 public class UnitAnimator : MonoBehaviour
 {
-
+    
     [Header("Shooting vars")]
     [SerializeField] Transform bulletProjectilePrefab;
     [SerializeField] Transform firePoint;
 
+    [Header("Unit Props")]
+    [SerializeField] Transform unitRifle;
+    [SerializeField] Transform unitSword;
+
     private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
     private static readonly int Shoot = Animator.StringToHash("Shoot");
     private static readonly int GrenadeHash = Animator.StringToHash("Grenade");
+    private static readonly int SwordHash = Animator.StringToHash("Sword");
     private Animator animator;
-    private MoveAction moveAction;
     private ShootAction shootAction;
-    private GrenadeAction grenadeAction;
+
 
     void Awake()
     {
         animator = GetComponentInChildren<Animator>();
         if(TryGetComponent<MoveAction>(out MoveAction moveAction))
         {
-            this.moveAction = moveAction;
-            this.moveAction.OnMoveAnimation += MoveAction_OnMoveAction;
+            moveAction.OnMoveAnimation += MoveAction_OnMoveAction;
         }
         if(TryGetComponent<ShootAction>(out ShootAction shootAction))
         {
@@ -31,14 +34,40 @@ public class UnitAnimator : MonoBehaviour
         }
         if(TryGetComponent<GrenadeAction>(out GrenadeAction grenadeAction))
         {
-            this.grenadeAction = grenadeAction;
-            this.grenadeAction.onGrenadeAction += GrenadeAction_onGrenadeAction;
+            grenadeAction.OnGrenadeActionStart += GrenadeAction_OnGrenadeActionStart;
+            grenadeAction.OnGrenadeActionEnd += GrenadeAction_OnGrenadeActionEnd;
+        }
+        if(TryGetComponent<SwordAction>(out SwordAction swordAction))
+        {
+            swordAction.OnSwordActionStart += SwordAction_OnSwordActionStart;
+            swordAction.OnSwordActionEnd += SwordAction_OnSwordActionEnd;
         }
     }
 
-    private void GrenadeAction_onGrenadeAction(object sender, EventArgs empty)
+    void Start()
     {
+        EquipRifle();
+    }
+
+    private void GrenadeAction_OnGrenadeActionStart(object sender, EventArgs empty)
+    {
+        HideAllProps();
         animator.SetTrigger(GrenadeHash);
+        
+    }
+    private void GrenadeAction_OnGrenadeActionEnd(object sender, EventArgs empty)
+    {
+        EquipRifle();
+    }
+
+    private void SwordAction_OnSwordActionStart(object sender, EventArgs empty)
+    {
+        EquipSword();
+        animator.SetTrigger(SwordHash);
+    }
+    private void SwordAction_OnSwordActionEnd(object sender, EventArgs empty)
+    {
+        EquipRifle();
     }
 
     private void MoveAction_OnMoveAction(object sender, bool IsWalking)
@@ -63,6 +92,23 @@ public class UnitAnimator : MonoBehaviour
         targetUnitWorldPosition.y = firePoint.position.y;
 
         bulletProjectile.Setup(targetUnitWorldPosition);
+    }
+
+    private void EquipRifle()
+    {
+        unitRifle.gameObject.SetActive(true);
+        unitSword.gameObject.SetActive(false);
+    }
+    private void EquipSword()
+    {
+        unitRifle.gameObject.SetActive(false);
+        unitSword.gameObject.SetActive(true);
+    }
+
+    private void HideAllProps()
+    {
+        unitRifle.gameObject.SetActive(false);
+        unitSword.gameObject.SetActive(false);
     }
 
 }

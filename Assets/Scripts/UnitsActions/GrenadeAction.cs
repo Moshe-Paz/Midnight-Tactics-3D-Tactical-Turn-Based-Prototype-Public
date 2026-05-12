@@ -7,10 +7,10 @@ public class GrenadeAction : BaseAction
     [SerializeField] private int maxThrowDistance = 4;
     [SerializeField] private Transform grenadeProjectilePrefab;
     [SerializeField] private float grenadeRotateToTargetTime = 20f;
-    [SerializeField] LayerMask obstaclesLayerMask;
 
     private GridPosition targetGridPosition;
-    public event EventHandler onGrenadeAction;
+    public event EventHandler OnGrenadeActionStart;
+    public event EventHandler OnGrenadeActionEnd;
     
     public override void InitializeAwakeActionData()
     {
@@ -27,10 +27,8 @@ public class GrenadeAction : BaseAction
     public override void TakeAction(GridPosition gridPosition, Action onActionComplete)
     {
         targetGridPosition = gridPosition;
-
-        print("Grenade action started");
         ActionStart(onActionComplete);
-        onGrenadeAction?.Invoke(this, EventArgs.Empty);
+        OnGrenadeActionStart?.Invoke(this, EventArgs.Empty);
     }
 
     private void RotateToTarget()
@@ -55,23 +53,20 @@ public class GrenadeAction : BaseAction
 
     private void OnGrenadeComplete()
     {
+        OnGrenadeActionEnd?.Invoke(this, EventArgs.Empty);
         ActionComplete();
     }
 
+
     public override List<GridPosition> GetValidActionGridPositionList()
     {
-        GridPosition unitGridPosition = unit.GetUnitGridPosition();
-        return GetValidActionGridPositionList(unitGridPosition);
-    }
-
-    public List<GridPosition> GetValidActionGridPositionList(GridPosition unitGridPosition)
-    {
         List<GridPosition> validGridPositionList = new List<GridPosition>();
+        GridPosition unitGridPosition = unit.GetUnitGridPosition();
         LevelGrid levelGrid = unit.GetUnitLevelGrid();
 
-        for (int x = -maxThrowDistance; x < maxThrowDistance; x++)
+        for (int x = -maxThrowDistance; x <= maxThrowDistance; x++)
         {
-            for (int z = -maxThrowDistance; z < maxThrowDistance; z++)
+            for (int z = -maxThrowDistance; z <= maxThrowDistance; z++)
             {
                 GridPosition offsetGridPosition = new GridPosition(x,z);
                 GridPosition testGridPosition = unitGridPosition + offsetGridPosition;

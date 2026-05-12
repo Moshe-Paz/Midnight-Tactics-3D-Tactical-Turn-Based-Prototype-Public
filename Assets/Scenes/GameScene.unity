@@ -6408,6 +6408,10 @@ PrefabInstance:
       propertyPath: grenadeRotateToTargetTime
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: -4145296732761555522, guid: dcf9471076fc940438b960683a8472b3, type: 3}
+      propertyPath: maxSwordAttackDistance
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 107961771392732513, guid: dcf9471076fc940438b960683a8472b3, type: 3}
       propertyPath: maxAtionPoints
       value: 2

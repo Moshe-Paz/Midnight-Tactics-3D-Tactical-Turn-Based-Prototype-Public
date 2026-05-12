@@ -38,14 +38,18 @@ public class HealthSystem : MonoBehaviour
         {
             switch (baseAction)
             {
-                case ShootAction shootAction:
+                case ShootAction:
                 explosionForce = 300f;
                 explosionRadius = 10f;
                 break;
 
-                case GrenadeAction grenadeAction:
+                case GrenadeAction:
                 explosionForce = 600f;
                 explosionRadius = 20f;
+                break;
+                case SwordAction:
+                explosionForce = 100f;
+                explosionRadius = 5f;
                 break;
             }
 

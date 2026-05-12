@@ -33,10 +33,21 @@ public class UnitActionSystemUI : MonoBehaviour
     {
         unitActionSystem.OnSelectedUnitChanged += UnitActionSystem_OnSelectedUnitChanged;
         unitActionSystem.OnSelectedActionChanged += UnitActionSystem_OnSelectedActionChanged;
+        Unit.OnAnyUnitDead += Unit_OnAnyUnitDead;
         // unitActionSystem.OnActionStarted += UnitActionSystem_OnActionStarted;  
         // turnSystem.OnTrunChange += TurnSystem_OnTrunChange;
         // Unit.OnAnyActionPointsChanged += Unit_OnAnyActionPointsChanged;
         
+    }
+
+    private void ClearUnitActionUI()
+    {
+        foreach(Transform buttonTransform in actionButtonContainerTransform)
+        {
+            Destroy(buttonTransform.gameObject);
+        }
+        actionPointsTMP.gameObject.SetActive(false);
+        actionButtonUIList.Clear();
     }
 
     private void CreateUnitActionButtons()
@@ -47,6 +58,7 @@ public class UnitActionSystemUI : MonoBehaviour
         }
 
         actionButtonUIList.Clear();
+        actionPointsTMP.gameObject.SetActive(true);
         
         Unit selectedUnit = unitActionSystem.GetSelectedUnit();
 
@@ -71,6 +83,15 @@ public class UnitActionSystemUI : MonoBehaviour
     {
         UpdateSelectedVisual();
         UpdateActionPoints();
+    }
+
+    private void Unit_OnAnyUnitDead(object sender, EventArgs empty)
+    {
+        Unit unit = sender as Unit;
+        if (!unit.IsEnemy())
+        {
+            ClearUnitActionUI();
+        }
     }
 
     // private void UnitActionSystem_OnActionStarted(object sender, EventArgs empty)

@@ -27,8 +27,8 @@ public class UnitActionSystem : MonoBehaviour
         {
             Destroy(gameObject);
         }
-
     }
+    
 
     void Start()
     {
@@ -47,7 +47,7 @@ public class UnitActionSystem : MonoBehaviour
     private void HandleSelectedAction()
     {
         // Left mouse button
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && selectedUnit !=null)
         {
             GridPosition mouseGridPosition = LevelGrid.Instance.GetGridPosition(MouseWorld.GetPosition());
             if (selectedAction.IsValidActionGridPosition(mouseGridPosition) 

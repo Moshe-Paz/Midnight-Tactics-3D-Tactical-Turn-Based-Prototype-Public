@@ -7,7 +7,8 @@ public class ScreenShakeActions : MonoBehaviour
     private void Start()
     {
         ShootAction.OnAnyShoot += ShootAction_OnAnyShoot;
-        GrenadeProjectile.OnAnyGrenadeExploded += GrenadeProjectile_OnAnyGrenadeExploded; 
+        GrenadeProjectile.OnAnyGrenadeExploded += GrenadeProjectile_OnAnyGrenadeExploded;
+        SwordAction.OnAnySwordDamage +=  SwordAction_OnAnySwordDamage;
     }
 
     private void GrenadeProjectile_OnAnyGrenadeExploded(object sender, EventArgs empty)
@@ -19,4 +20,11 @@ public class ScreenShakeActions : MonoBehaviour
     {
         ScreenShake.Instance.Shake(shakeIntensity);
     }
+
+    private void SwordAction_OnAnySwordDamage(object sender, EventArgs empty)
+    {
+        ScreenShake.Instance.Shake(shakeIntensity *2f);
+    }
+
+    
 }

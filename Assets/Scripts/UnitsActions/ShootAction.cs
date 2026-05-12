@@ -121,9 +121,9 @@ public class ShootAction : BaseAction
         List<GridPosition> validGridPositionList = new List<GridPosition>();
         LevelGrid levelGrid = unit.GetUnitLevelGrid();
 
-        for (int x = -maxShootDistance; x < maxShootDistance; x++)
+        for (int x = -maxShootDistance; x <= maxShootDistance; x++)
         {
-            for (int z = -maxShootDistance; z < maxShootDistance; z++)
+            for (int z = -maxShootDistance; z <= maxShootDistance; z++)
             {
                 GridPosition offsetGridPosition = new GridPosition(x,z);
                 GridPosition testGridPosition = unitGridPosition + offsetGridPosition;
