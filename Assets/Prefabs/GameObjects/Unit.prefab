@@ -313,6 +313,7 @@ GameObject:
   - component: {fileID: 2676544408475352110}
   - component: {fileID: 5079267333362345611}
   - component: {fileID: 5969719354846030317}
+  - component: {fileID: -8545335061910096056}
   m_Layer: 7
   m_Name: Unit
   m_TagString: Untagged
@@ -460,6 +461,24 @@ MonoBehaviour:
   cooloffStateTimer: 0.5
   shootRotateToTargetTime: 20
   damageAmount: 40
+  obstaclesLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
+--- !u!114 &-8545335061910096056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7042683814639080349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3eae92721d8d4b47859ea119951af06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrenadeAction
+  maxThrowDistance: 4
+  damageAmount: 50
+  grenadeProjectilePrefab: {fileID: 3765339744200718573, guid: e140fe17f24f7d4489fbf62096fd61d4, type: 3}
   obstaclesLayerMask:
     serializedVersion: 2
     m_Bits: 256

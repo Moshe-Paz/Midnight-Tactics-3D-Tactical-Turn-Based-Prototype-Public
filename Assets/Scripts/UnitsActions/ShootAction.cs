@@ -154,6 +154,7 @@ public class ShootAction : BaseAction
                     continue;
                 }
 
+                // Obstacle check, to prevent the Unit to shoot throw walls
                 Vector3 unitWorldPosition = levelGrid.GetWorldPosition(unitGridPosition);
                 Vector3 shootDir = (targetUnit.GetUnitWorldPosition() - unitWorldPosition).normalized;
                 float shootDistance = Vector3.Distance(targetUnit.GetUnitWorldPosition(), unitWorldPosition);

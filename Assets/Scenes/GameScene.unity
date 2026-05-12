@@ -945,8 +945,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.30063936, y: -0.0000000023705824, z: 7.4726025e-10, w: 0.9537379}
-  m_LocalPosition: {x: 0, y: 7, z: -10}
+  m_LocalRotation: {x: 0.30063933, y: 0, z: 0, w: 0.9537379}
+  m_LocalPosition: {x: 6, y: 7, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4571,7 +4571,7 @@ Transform:
   m_GameObject: {fileID: 2065295564}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 6, y: 0, z: 7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4889,8 +4889,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2116808634}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.3006394, y: -0.0000000026541658, z: 0.0000000016468901, w: 0.9537379}
-  m_LocalPosition: {x: 0, y: 7, z: -10}
+  m_LocalRotation: {x: 0.30063936, y: 0, z: 0, w: 0.9537379}
+  m_LocalPosition: {x: 6, y: 7, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4967,7 +4967,7 @@ MonoBehaviour:
     AmplitudeGain: 10
     FrequencyGain: 5
     Duration: 0.5
-    m_NoiseOffsets: {x: 0, y: 0, z: 0}
+    m_NoiseOffsets: {x: -595.9713, y: 741.1682, z: -195.58011}
 --- !u!1001 &2117259519
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5234,7 +5234,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 107961771392732513, guid: dcf9471076fc940438b960683a8472b3, type: 3}
       propertyPath: maxAtionPoints
-      value: 9
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2676544408475352110, guid: dcf9471076fc940438b960683a8472b3, type: 3}
       propertyPath: actionPointCost

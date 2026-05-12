@@ -42,6 +42,11 @@ public class HealthSystem : MonoBehaviour
                 explosionForce = 300f;
                 explosionRadius = 10f;
                 break;
+
+                case GrenadeAction grenadeAction:
+                explosionForce = 600f;
+                explosionRadius = 20f;
+                break;
             }
 
             Die();

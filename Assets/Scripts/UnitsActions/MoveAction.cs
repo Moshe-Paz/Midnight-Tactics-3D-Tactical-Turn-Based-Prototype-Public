@@ -116,17 +116,24 @@ public class MoveAction : BaseAction
                     // Grid position have already Unit on itת Grid position occupied
                     continue;
                 }
+                
                 if (!pathfinding.IsWalkableGridPosition(testGridPosition))
                 {
+                    // The grid position is not walkable for the Unit
                     continue;
                 }
+
                 if (!pathfinding.HasPath(unitGridPosition, testGridPosition))
                 {
+                    // there is no path for this Grid Position, the grid position is blocked by obstacles
                     continue;
                 }
+                
+                // the Pathfinding scores are multiplier by 10 so we can work with int numbers, 10 and 14
                 int pathfindingDistanceMultiplier = 10;
                 if(pathfinding.GetPathLength(unitGridPosition,testGridPosition) > maxMoveDistance * pathfindingDistanceMultiplier)
                 {
+                    // The length to this Grid position is to far away, 
                     continue;
                 }
 
