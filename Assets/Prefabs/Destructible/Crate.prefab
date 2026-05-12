@@ -67,6 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f656f51fe18f6464285739a5e8ac958e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleCrate
+  crateDestroyedPrefab: {fileID: 7615482637857517036, guid: 1fe27dc44f695a34fbdd923f4c2c202d, type: 3}
 --- !u!1001 &4626950841910725398
 PrefabInstance:
   m_ObjectHideFlags: 0
