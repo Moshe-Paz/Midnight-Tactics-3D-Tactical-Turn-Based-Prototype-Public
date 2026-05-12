@@ -50,6 +50,11 @@ public class GrenadeProjectile : MonoBehaviour
                     // the grenade damage radius hit a Unit
                     targetUnit.Damage(damageAmount,baseAction);
                 }
+                if(collider.TryGetComponent<DestructibleCrate>(out DestructibleCrate destructibleCrate))
+                {
+                    // the grenade damage radius hit a destructibleCrate
+                    destructibleCrate.Damage();
+                }
 
             }
             
