@@ -1,8 +1,11 @@
+#define USE_NEW_INPUT_SYSTEM
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
     public static InputManager Instance;
+    private PlayerInputAction playerInputAction;
 
     void Awake()
     {
@@ -14,20 +17,44 @@ public class InputManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        playerInputAction = new PlayerInputAction();
+        playerInputAction.Player.Enable();
     }
 
     public Vector2 GetMouseScreenPosition()
     {
+#if USE_NEW_INPUT_SYSTEM
+
+        return Mouse.current.position.ReadValue();
+#else
         return Input.mousePosition;
+#endif
     }
 
     public bool IsMouseButtonDown(int mouseButton)
     {
+#if USE_NEW_INPUT_SYSTEM
+
+        if(mouseButton == 0)
+        {
+            return playerInputAction.Player.MouseClickLeft.WasPressedThisFrame();
+        }
+        else
+        {
+            return playerInputAction.Player.MouseClickRight.WasPressedThisFrame();
+        }
+#else
         return Input.GetMouseButtonDown(mouseButton);
+#endif
     }
 
     public Vector2 GetCameraControllVector()
     {
+#if USE_NEW_INPUT_SYSTEM
+
+        return playerInputAction.Player.CameraMovement.ReadValue<Vector2>();
+#else
         Vector2 inputMoveDir = new(0,0);
 
         if (Input.GetKey(KeyCode.W))
@@ -48,10 +75,15 @@ public class InputManager : MonoBehaviour
         }
 
         return inputMoveDir;
+#endif
     }
 
     public float GetCameraRotateAmount()
     {
+#if USE_NEW_INPUT_SYSTEM
+
+        return playerInputAction.Player.CameraRotate.ReadValue<float>();
+#else
         float rotateAmount = 0;
         if (Input.GetKey(KeyCode.Q))
         {
@@ -63,10 +95,15 @@ public class InputManager : MonoBehaviour
         }
 
         return rotateAmount;
+#endif
     }
 
     public float GetCameraZoomAmount()
     {
+#if USE_NEW_INPUT_SYSTEM
+
+        return playerInputAction.Player.CameraZoom.ReadValue<float>();
+#else
         float zoomAmount = 0;
         float scrollYDelta = Input.mouseScrollDelta.y;
         if(scrollYDelta > 0)
@@ -80,5 +117,6 @@ public class InputManager : MonoBehaviour
         }
 
         return zoomAmount;
+#endif
     }
 }
