@@ -54,10 +54,10 @@ public class InteractAction : BaseAction
                     continue;
                 }
 
-                Door door = levelGrid.GetDoorAtGridPosition(testGridPosition);
-                if(door == null)
+                IInteractable interectable = levelGrid.GetInterectableAtGridPosition(testGridPosition);
+                if(interectable == null)
                 {
-                    // No door on this grid position
+                    // No interectable on this grid position
                     continue;
                 }
 
@@ -73,8 +73,8 @@ public class InteractAction : BaseAction
 
     public override void TakeAction(GridPosition gridPosition, Action onActionComplete)
     {
-        Door door = LevelGrid.Instance.GetDoorAtGridPosition(gridPosition);
-        door.Interact(OnInteractionComplete);
+        IInteractable interectable = LevelGrid.Instance.GetInterectableAtGridPosition(gridPosition);
+        interectable.Interact(OnInteractionComplete);
         ActionStart(onActionComplete);
     }
 

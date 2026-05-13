@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class Door : MonoBehaviour
+public class Door : MonoBehaviour, IInteractable
 {
     private static readonly int IsOpenHash = Animator.StringToHash("IsOpen");
     private GridPosition gridPosition;
@@ -19,7 +19,7 @@ public class Door : MonoBehaviour
     void Update()
     {
         if(!isActive) return;
-        
+
         timer -= Time.deltaTime;
         if(timer <= 0)
         {
@@ -39,7 +39,7 @@ public class Door : MonoBehaviour
     private void Setup()
     {
         gridPosition = LevelGrid.Instance.GetGridPosition(transform.position);
-        LevelGrid.Instance.SetDoorAtGridPosition(gridPosition,this);
+        LevelGrid.Instance.SetInteractableAtGridPosition(gridPosition,this);
         if (isOpen)
         {
             OpenDoor();

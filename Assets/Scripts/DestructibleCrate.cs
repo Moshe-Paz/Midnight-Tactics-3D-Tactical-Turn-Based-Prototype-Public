@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 
-public class DestructibleCrate : MonoBehaviour
+public class DestructibleCrate : MonoBehaviour,IDestructible
 {
     public static event EventHandler OnAnyDestroyed;
     [SerializeField] private Transform crateDestroyedPrefab;
@@ -11,6 +11,7 @@ public class DestructibleCrate : MonoBehaviour
     void Start()
     {
         gridPosition = LevelGrid.Instance.GetGridPosition(transform.position);
+        
     }
 
     public GridPosition GetGridPosition()
