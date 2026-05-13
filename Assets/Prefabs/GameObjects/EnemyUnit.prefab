@@ -64,7 +64,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyUnit
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -3898676077847596220, guid: dcf9471076fc940438b960683a8472b3, type: 3}
+    - {fileID: 5079267333362345611, guid: dcf9471076fc940438b960683a8472b3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

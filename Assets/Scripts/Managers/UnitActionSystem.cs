@@ -47,7 +47,7 @@ public class UnitActionSystem : MonoBehaviour
     private void HandleSelectedAction()
     {
         // Left mouse button
-        if (Input.GetMouseButtonDown(0) && selectedUnit !=null)
+        if (InputManager.Instance.IsMouseButtonDown(0) && selectedUnit !=null)
         {
             GridPosition mouseGridPosition = LevelGrid.Instance.GetGridPosition(MouseWorld.GetPosition());
             if (selectedAction.IsValidActionGridPosition(mouseGridPosition) 
@@ -76,9 +76,9 @@ public class UnitActionSystem : MonoBehaviour
     private bool TryHandleUnitSelection()
     {
         // Right mouse button
-        if (Input.GetMouseButtonDown(1))
+        if (InputManager.Instance.IsMouseButtonDown(1))
         {
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            Ray ray = Camera.main.ScreenPointToRay(InputManager.Instance.GetMouseScreenPosition());
             if(Physics.Raycast(ray, out RaycastHit raycastHit, float.MaxValue, unitLayerMask))
             {
                 if (raycastHit.collider.TryGetComponent<Unit>(out Unit unit))

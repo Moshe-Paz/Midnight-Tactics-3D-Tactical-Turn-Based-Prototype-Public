@@ -462,7 +462,6 @@ GameObject:
   - component: {fileID: 4784620415959402876}
   - component: {fileID: -2618510061165324400}
   - component: {fileID: 2676544408475352110}
-  - component: {fileID: 5079267333362345611}
   - component: {fileID: 5969719354846030317}
   - component: {fileID: -8545335061910096056}
   - component: {fileID: -4145296732761555522}
@@ -587,18 +586,6 @@ MonoBehaviour:
   moveSpeed: 4
   rotateSpeed: 20
   maxMoveDistance: 4
---- !u!114 &5079267333362345611
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7042683814639080349}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bc2674fd52b0f4489f0ecf03562809a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpinAction
 --- !u!114 &5969719354846030317
 MonoBehaviour:
   m_ObjectHideFlags: 0
