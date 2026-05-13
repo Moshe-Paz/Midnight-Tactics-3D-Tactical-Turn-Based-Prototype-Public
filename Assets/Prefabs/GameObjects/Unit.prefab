@@ -466,6 +466,7 @@ GameObject:
   - component: {fileID: 5969719354846030317}
   - component: {fileID: -8545335061910096056}
   - component: {fileID: -4145296732761555522}
+  - component: {fileID: -3898676077847596220}
   m_Layer: 7
   m_Name: Unit
   m_TagString: Untagged
@@ -650,6 +651,18 @@ MonoBehaviour:
   afterHitStateTimer: 0.5
   damageAmount: 100
   RotateToTargetTime: 50
+--- !u!114 &-3898676077847596220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7042683814639080349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37469f60cc923634fb4c6800b8b7117a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractAction
 --- !u!1 &7849339496319578734
 GameObject:
   m_ObjectHideFlags: 0
