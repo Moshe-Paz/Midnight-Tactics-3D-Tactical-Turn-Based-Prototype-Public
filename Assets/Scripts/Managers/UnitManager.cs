@@ -76,6 +76,10 @@ public class UnitManager : MonoBehaviour
     }
     public void AddActiveEnemyToList(Unit enemyUnit)
     {
-        enemyUnitList.Add(enemyUnit);
+        if (!enemyUnitList.Contains(enemyUnit))
+        {
+            enemyUnitList.Add(enemyUnit);
+        }
+
     }
 }

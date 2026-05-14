@@ -57,6 +57,25 @@ public class HealthSystem : MonoBehaviour
         }
 
     }
+    public void DamageByExplosionBarrier(int damageAmount)
+    {
+        currentHealth -= damageAmount;
+
+        if(currentHealth < 0)
+        {
+            currentHealth = 0;
+        }
+
+        OnDamged?.Invoke(this, EventArgs.Empty);
+
+        if(currentHealth == 0)
+        {
+            explosionForce = 800f;
+            explosionRadius = 30f;
+            Die();
+        }
+
+    }
 
     private void Die()
     {

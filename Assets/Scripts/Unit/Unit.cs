@@ -116,6 +116,7 @@ public class Unit : MonoBehaviour
         if (IsEnemy())
         {
             this.isActive = isActive;
+            UnitManager.Instance.AddActiveEnemyToList(this);
         }
     }
 
@@ -180,6 +181,10 @@ public class Unit : MonoBehaviour
     public void Damage(int damageAmount, BaseAction baseAction)
     {
         healthSystem.Damage(damageAmount,baseAction);
+    }
+    public void DamageByExplosionBarrier(int damageAmount)
+    {
+        healthSystem.DamageByExplosionBarrier(damageAmount);
     }
 
     public float GetHealthNormalized()

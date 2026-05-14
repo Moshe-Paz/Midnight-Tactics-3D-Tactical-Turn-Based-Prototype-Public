@@ -8,6 +8,7 @@ public class UnitRagdollSpawner : MonoBehaviour
     [SerializeField] private Transform originalRootBone;
 
     private HealthSystem healthSystem;
+    private bool isSpawn;
     
 
     void Awake()
@@ -18,6 +19,8 @@ public class UnitRagdollSpawner : MonoBehaviour
 
     private void HealthSystem_OnDeathRagdoll(object sender, HealthSystem.OnDeathRagdollEventArgs e)
     {
+        if(isSpawn) return;
+        isSpawn = true;
         Transform unitRagdollTransform = Instantiate(unitRagdollPrefab, transform.position, transform.rotation);
         UnitRagdoll unitRagdoll = unitRagdollTransform.GetComponent<UnitRagdoll>();
 

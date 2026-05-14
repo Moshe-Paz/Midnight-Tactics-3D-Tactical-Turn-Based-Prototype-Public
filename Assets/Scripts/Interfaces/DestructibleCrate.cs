@@ -3,10 +3,12 @@ using System;
 
 public class DestructibleCrate : MonoBehaviour,IDestructible
 {
-    public static event EventHandler OnAnyDestroyed;
+    // public static event EventHandler OnAnyDestroyed;
     [SerializeField] private Transform crateDestroyedPrefab;
-
+    public static event EventHandler OnAnyDestroyed;
+    
     private GridPosition gridPosition;
+
 
     void Start()
     {
@@ -27,6 +29,7 @@ public class DestructibleCrate : MonoBehaviour,IDestructible
         ApplyExplosionToCrate(crateDestroyedTransform,150f,transform.position,10f);
         Destroy(gameObject);
         OnAnyDestroyed?.Invoke(this, EventArgs.Empty);
+        
         Destroy(crateDestroyedTransform.gameObject,5f);
     }
 
