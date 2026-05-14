@@ -5,6 +5,12 @@ public class HideAreaManager : MonoBehaviour
     [SerializeField] private Transform hiddenPlanesParentTransform;
     [SerializeField] private Transform areaUnitsParentTransform;
     [SerializeField] private int areaIndex;
+    private AreaUnits areaUnits;
+
+    void Awake()
+    {
+        areaUnits = GetComponentInChildren<AreaUnits>();
+    }
 
     void Start()
     {
@@ -36,6 +42,7 @@ public class HideAreaManager : MonoBehaviour
             Transform hiddenArea = hiddenPlanesParentTransform.GetChild(i);
             hiddenArea.gameObject.SetActive(false);
         }
+        areaUnits.EnableObjectList();
         SetAreaUnitsActive();
     }
 }

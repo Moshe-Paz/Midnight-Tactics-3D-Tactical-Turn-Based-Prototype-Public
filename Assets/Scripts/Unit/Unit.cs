@@ -116,7 +116,6 @@ public class Unit : MonoBehaviour
         if (IsEnemy())
         {
             this.isActive = isActive;
-            UnitManager.Instance.AddActiveEnemyToList(this);
         }
     }
 

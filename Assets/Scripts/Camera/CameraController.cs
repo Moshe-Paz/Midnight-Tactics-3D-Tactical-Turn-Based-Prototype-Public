@@ -8,8 +8,10 @@ public class CameraController : MonoBehaviour
     [SerializeField] float rotateSpeed = 100f;
     [SerializeField] float zoomAmount = 1f;
     [SerializeField] float zoomSpeed = 5f;
+    [SerializeField] private Transform groundTransform;
 
     Vector3 targetFollowOffset;
+    private Bounds groundBounds;
     private CinemachineFollow cinemachineFollow;
 
     const float MIN_FOLLOW_Y_AMOUNT = 2f;
@@ -24,6 +26,7 @@ public class CameraController : MonoBehaviour
     void Start()
     { 
         targetFollowOffset = cinemachineFollow.FollowOffset;
+        groundBounds = groundTransform.GetComponent<MeshRenderer>().bounds;
     }
     void Update()
     {
@@ -37,7 +40,11 @@ public class CameraController : MonoBehaviour
         Vector2 inputMoveDir = InputManager.Instance.GetCameraControllVector();
 
         Vector3 moveVector = transform.forward*inputMoveDir.y + transform.right*inputMoveDir.x;
+        moveVector.y = 0f;
+        moveVector.Normalize();
         transform.position += Time.deltaTime * moveSpeed * moveVector;
+
+        ClampCameraPosition();
     }
 
     private void RotateCamera()
@@ -56,5 +63,27 @@ public class CameraController : MonoBehaviour
         cinemachineFollow.FollowOffset = Vector3.Lerp(cinemachineFollow.FollowOffset,
         targetFollowOffset,
         Time.deltaTime*zoomSpeed);
+    }
+
+    private void ClampCameraPosition()
+    {
+        Vector3 position = transform.position;
+
+        float cameraPaddingX = 10f;
+        float camePaddingZ = 8f;
+
+        position.x = Mathf.Clamp(
+            position.x,
+            groundBounds.min.x + cameraPaddingX,
+            groundBounds.max.x - cameraPaddingX
+        );
+
+        position.z = Mathf.Clamp(
+            position.z,
+            groundBounds.min.z + camePaddingZ,
+            groundBounds.max.z - camePaddingZ 
+        );
+
+        transform.position = position;
     }
 }
