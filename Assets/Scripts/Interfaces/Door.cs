@@ -10,6 +10,9 @@ public class Door : MonoBehaviour, IInteractable
     [SerializeField] private bool isOpen;
     [SerializeField] private int areaIndex;
     [SerializeField] private Vector3 positionOffset;
+    [SerializeField] private Transform[] doorLights;
+    [SerializeField] private Material doorLightMaterialRed;
+    [SerializeField] private Material doorLightMaterialGreen;
     private Animator animator;
     private Action onInteractComplete;
     private float timer;
@@ -78,6 +81,7 @@ public class Door : MonoBehaviour, IInteractable
     private void OpenDoor()
     {
         isOpen = true;
+        SetLights(isOpen);
         Pathfinding.Instance.SetIsWalkableGridPosition(gridPosition,isOpen);
         if(gridPositionOffset != null)
         {
@@ -93,6 +97,7 @@ public class Door : MonoBehaviour, IInteractable
     private void CloseDoor()
     {
         isOpen = false;
+        SetLights(isOpen);
         Pathfinding.Instance.SetIsWalkableGridPosition(gridPosition,isOpen);
         if(gridPositionOffset != null)
         {
@@ -101,4 +106,19 @@ public class Door : MonoBehaviour, IInteractable
         animator.SetBool(IsOpenHash, isOpen);
     }
 
+    private void SetLights(bool isOpen)
+    {
+        foreach (Transform lightTransform in doorLights)
+        {
+            MeshRenderer meshRenderer = lightTransform.GetComponent<MeshRenderer>();
+            if (isOpen)
+            {
+                meshRenderer.material = doorLightMaterialGreen;
+            }
+            else
+            {
+                meshRenderer.material = doorLightMaterialRed;
+            }
+        }
+    }
 }

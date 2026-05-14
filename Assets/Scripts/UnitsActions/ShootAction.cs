@@ -32,7 +32,7 @@ public class ShootAction : BaseAction
     public override void InitializeAwakeActionData()
     {
         actionName = "Shoot";
-        actionPointsCost = 2;
+        actionPointsCost = 1;
     }
 
     void Update()

@@ -48,8 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrenadeProjectile
   dmageRadius: 2
   moveSpeed: 20
-  damageAmount: 30
-  maxHeight: 3
+  damageAmount: 40
   grenadeHitVFX: {fileID: 737070609727612932, guid: 53fc056f4c93d234f8d57fc1cffb1046, type: 3}
   trailRenderer: {fileID: 0}
   arcYAnimationCurve:
