@@ -58,7 +58,7 @@ public class ExplosionBarrier : MonoBehaviour,IDestructible
                 if(collider.TryGetComponent<IDestructible>(out IDestructible destructible))
                 {
                     // the grenade damage radius hit a destructible object
-                    if(destructible == this)
+                    if(destructible == (object)this)
                     {
                        continue; 
                     }
