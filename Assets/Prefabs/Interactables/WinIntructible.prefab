@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1924474647531298810}
   - component: {fileID: 8486337389184561900}
   - component: {fileID: 2642106337024395287}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Stand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 88196185778913115}
   - component: {fileID: 4912458947318324103}
   - component: {fileID: 7765468580837312771}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -234,7 +234,7 @@ GameObject:
   m_Component:
   - component: {fileID: 710364396867623129}
   - component: {fileID: 1427441807997068133}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WinIntructible
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -15680,9 +15680,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4286970154724688066, guid: 81353da54aba99148b95611f764e75b0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6056952211362559182, guid: 81353da54aba99148b95611f764e75b0, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8269795430060276850, guid: 81353da54aba99148b95611f764e75b0, type: 3}
       propertyPath: m_Name
       value: WinIntructible
+      objectReference: {fileID: 0}
+    - target: {fileID: 8269795430060276850, guid: 81353da54aba99148b95611f764e75b0, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
