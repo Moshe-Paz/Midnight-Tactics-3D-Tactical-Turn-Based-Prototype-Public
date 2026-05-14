@@ -6,7 +6,8 @@ public class Unit : MonoBehaviour
     
     [SerializeField] private GridPosition gridPosition;
     [SerializeField] private int maxAtionPoints = 2;
-    [SerializeField] bool isEnemy;
+    [SerializeField] private bool isEnemy;
+    [SerializeField] private bool isActive = true;
     public static event EventHandler OnAnyActionPointsChanged;
     public static event EventHandler OnAnyUnitSpawned;
     public static event EventHandler OnAnyUnitDead;
@@ -105,6 +106,18 @@ public class Unit : MonoBehaviour
     public bool IsEnemy()
     {
         return isEnemy;
+    }
+    public bool IsActive()
+    {
+        return isActive;
+    }
+    public void SetIsActive(bool isActive)
+    {
+        if (IsEnemy())
+        {
+            this.isActive = isActive;
+            UnitManager.Instance.AddActiveEnemyToList(this);
+        }
     }
 
     public bool TrySpendActionPointsToTakeAction(BaseAction baseAction)

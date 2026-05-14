@@ -526,6 +526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   maxAtionPoints: 2
   isEnemy: 0
+  isActive: 1
 --- !u!114 &-2101722465120174138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -621,6 +622,9 @@ MonoBehaviour:
   maxThrowDistance: 7
   grenadeProjectilePrefab: {fileID: 3765339744200718573, guid: e140fe17f24f7d4489fbf62096fd61d4, type: 3}
   grenadeRotateToTargetTime: 0.1
+  obstaclesLayerMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &-4145296732761555522
 MonoBehaviour:
   m_ObjectHideFlags: 0

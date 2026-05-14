@@ -6,7 +6,7 @@ public class UnitManager : MonoBehaviour
 {
     private List<Unit> unitList;
     private List<Unit> friendlyUnitList;
-    private List<Unit> enemyUnitList;
+    [SerializeField] private List<Unit> enemyUnitList;
 
     public static UnitManager Instance {get; private set;}
 
@@ -35,7 +35,7 @@ public class UnitManager : MonoBehaviour
         Unit unit = sender as Unit;
         unitList.Add(unit);
 
-        if (unit.IsEnemy())
+        if (unit.IsEnemy() && unit.IsActive())
         {
             enemyUnitList.Add(unit);
         }
@@ -73,5 +73,9 @@ public class UnitManager : MonoBehaviour
     public List<Unit> GetEnemyUnitList()
     {
         return enemyUnitList;
+    }
+    public void AddActiveEnemyToList(Unit enemyUnit)
+    {
+        enemyUnitList.Add(enemyUnit);
     }
 }

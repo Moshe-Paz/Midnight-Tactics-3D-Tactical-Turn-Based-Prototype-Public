@@ -3,13 +3,18 @@ using UnityEngine;
 
 public class Door : MonoBehaviour, IInteractable
 {
+    public static event EventHandler<int> OnFirstTimeDoorOpen;
     private static readonly int IsOpenHash = Animator.StringToHash("IsOpen");
     private GridPosition gridPosition;
+    private GridPosition gridPositionOffset;
     [SerializeField] private bool isOpen;
+    [SerializeField] private int areaIndex;
+    [SerializeField] private Vector3 positionOffset;
     private Animator animator;
     private Action onInteractComplete;
     private float timer;
     private bool isActive;
+    private bool firstTimeOpened;
 
     void Awake()
     {
@@ -40,6 +45,11 @@ public class Door : MonoBehaviour, IInteractable
     {
         gridPosition = LevelGrid.Instance.GetGridPosition(transform.position);
         LevelGrid.Instance.SetInteractableAtGridPosition(gridPosition,this);
+        if(positionOffset != Vector3.zero)
+        {
+            gridPositionOffset = LevelGrid.Instance.GetGridPosition(positionOffset);
+            LevelGrid.Instance.SetInteractableAtGridPosition(gridPositionOffset,this);
+        }
         if (isOpen)
         {
             OpenDoor();
@@ -69,12 +79,25 @@ public class Door : MonoBehaviour, IInteractable
     {
         isOpen = true;
         Pathfinding.Instance.SetIsWalkableGridPosition(gridPosition,isOpen);
+        if(gridPositionOffset != null)
+        {
+            Pathfinding.Instance.SetIsWalkableGridPosition(gridPositionOffset,isOpen);            
+        }
         animator.SetBool(IsOpenHash, isOpen);
+        if (!firstTimeOpened && areaIndex >= 0)
+        {
+            firstTimeOpened = true;
+            OnFirstTimeDoorOpen(this, areaIndex); 
+        }
     }
     private void CloseDoor()
     {
         isOpen = false;
         Pathfinding.Instance.SetIsWalkableGridPosition(gridPosition,isOpen);
+        if(gridPositionOffset != null)
+        {
+            Pathfinding.Instance.SetIsWalkableGridPosition(gridPositionOffset,isOpen);            
+        }
         animator.SetBool(IsOpenHash, isOpen);
     }
 

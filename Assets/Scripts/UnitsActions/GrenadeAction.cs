@@ -7,6 +7,7 @@ public class GrenadeAction : BaseAction
     [SerializeField] private int maxThrowDistance = 4;
     [SerializeField] private Transform grenadeProjectilePrefab;
     [SerializeField] private float grenadeRotateToTargetTime = 20f;
+    [SerializeField] LayerMask obstaclesLayerMask;
 
     private GridPosition targetGridPosition;
     public event EventHandler OnGrenadeActionStart;
@@ -81,6 +82,20 @@ public class GrenadeAction : BaseAction
                 if (!levelGrid.IsValidGridPosition(testGridPosition))
                 {
                     // check if the testGridPosition inside the grid bounds
+                    continue;
+                }
+                // Obstacle check, to prevent the Unit to shoot throw walls
+                Vector3 unitWorldPosition = levelGrid.GetWorldPosition(unitGridPosition);
+                Vector3 shootDir = (levelGrid.GetWorldPosition(testGridPosition) - unitWorldPosition).normalized;
+                float shootDistance = Vector3.Distance(levelGrid.GetWorldPosition(testGridPosition), unitWorldPosition);
+                float unitShoulderHeight = 1.7f;
+                if(
+                    Physics.Raycast(unitWorldPosition + Vector3.up * unitShoulderHeight,
+                        shootDir,
+                        shootDistance,
+                        obstaclesLayerMask))
+                {
+                    // Blocked by Obstacle
                     continue;
                 }
 

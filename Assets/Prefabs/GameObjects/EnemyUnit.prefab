@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: isEnemy
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 107961771392732513, guid: dcf9471076fc940438b960683a8472b3, type: 3}
+      propertyPath: isActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3031605819827398511, guid: dcf9471076fc940438b960683a8472b3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
