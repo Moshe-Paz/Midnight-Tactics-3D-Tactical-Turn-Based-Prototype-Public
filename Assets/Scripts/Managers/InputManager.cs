@@ -28,11 +28,6 @@ public class InputManager : MonoBehaviour
         WinIntructible.OnAnyClick += WinIntructible_OnAnyClick;
     }
 
-    void OnDestroy()
-    {
-        WinIntructible.OnAnyClick -= WinIntructible_OnAnyClick;
-    }
-
     private void WinIntructible_OnAnyClick(object sender, EventArgs e)
     {
         playerInputAction.Player.Disable();

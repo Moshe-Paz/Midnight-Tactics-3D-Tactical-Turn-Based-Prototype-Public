@@ -5,8 +5,9 @@ using UnityEngine;
 public class UnitManager : MonoBehaviour
 {
     private List<Unit> unitList;
-    private List<Unit> friendlyUnitList;
+    [SerializeField] private List<Unit> friendlyUnitList;
     [SerializeField] private List<Unit> enemyUnitList;
+    public static event EventHandler OnAllPlayerUnitsDeath;
 
     public static UnitManager Instance {get; private set;}
 
@@ -38,13 +39,10 @@ public class UnitManager : MonoBehaviour
     private void Unit_OnAnyUnitSpawned(object sender, EventArgs empty)
     {
         Unit unit = sender as Unit;
+
         unitList.Add(unit);
 
-        if (unit.IsEnemy() && unit.IsActive())
-        {
-            enemyUnitList.Add(unit);
-        }
-        else
+        if(!unit.IsEnemy())
         {
             friendlyUnitList.Add(unit);
         }
@@ -62,6 +60,10 @@ public class UnitManager : MonoBehaviour
         else
         {
             friendlyUnitList.Remove(unit);
+            if (friendlyUnitList.Count <= 0)
+            {
+                OnAllPlayerUnitsDeath?.Invoke(this, EventArgs.Empty);
+            }
         }
 
         unitList.Remove(unit);

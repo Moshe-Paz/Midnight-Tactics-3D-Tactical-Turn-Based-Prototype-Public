@@ -7,6 +7,7 @@ public class TurnSystemUI : MonoBehaviour
 {
     [SerializeField] Button endTurnButton;
     [SerializeField] TextMeshProUGUI currentTurnTMP;
+    [SerializeField] TextMeshProUGUI instructionTMP;
     [SerializeField] GameObject enemyTurnUI;
 
     private TurnSystem turnSystem;
@@ -22,10 +23,6 @@ public class TurnSystemUI : MonoBehaviour
         UpdateEndTurnButtonVisibilty();
     }
 
-    void OnDestroy()
-    {
-        turnSystem.OnTrunChange -= TurnSystem_OnTrunChange;
-    }
     private void SetEndTurnButton()
     {
         endTurnButton.onClick.AddListener(() =>
@@ -54,6 +51,7 @@ public class TurnSystemUI : MonoBehaviour
     private void UpdateEndTurnButtonVisibilty()
     {
         endTurnButton.gameObject.SetActive(turnSystem.IsPlayerTrun());
+        instructionTMP.gameObject.SetActive(turnSystem.IsPlayerTrun());
     }
 
 }

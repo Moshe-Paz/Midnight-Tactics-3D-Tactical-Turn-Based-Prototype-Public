@@ -25,12 +25,6 @@ public class UnitWorldUI : MonoBehaviour
         healthSystem.OnDamged += HealthSystem_OnDamged;
     }
 
-    void OnDestroy()
-    {
-        unit.OnActionPointsChangedUI -= Unit_OnActionPointsChangedUI;
-        healthSystem.OnDamged -= HealthSystem_OnDamged;
-    }
-
     private void UpdateActionPointsText()
     {
         actionPointsTMP.text = unit.GetCurrentActionPoints().ToString();

@@ -16,11 +16,6 @@ public class PathfindingUpdater : MonoBehaviour
         ExplosionBarrier.OnAnyDestroyed += ExplosionBarrier_OnAnyDestroyed;
     }
 
-    void OnDestroy()
-    {
-        DestructibleCrate.OnAnyDestroyed -= DestructibleCrate_OnAnyDestroiedCrate;
-        ExplosionBarrier.OnAnyDestroyed -= ExplosionBarrier_OnAnyDestroyed;
-    }
 
     private void DestructibleCrate_OnAnyDestroiedCrate(object sender, EventArgs empty)
     {

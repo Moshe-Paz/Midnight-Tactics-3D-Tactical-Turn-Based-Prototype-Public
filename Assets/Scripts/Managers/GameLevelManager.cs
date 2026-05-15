@@ -28,13 +28,16 @@ public class GameLevelManager : MonoBehaviour
         hideAreaManagerList = new List<HideAreaManager>();
         Door.OnFirstTimeDoorOpen += Door_OnFirstTimeDoorOpen;
         WinIntructible.OnAnyClick += WinIntructible_OnAnyClick;
+        UnitManager.OnAllPlayerUnitsDeath += WinIntructible_OnAnyClick;
     }
 
     void OnDestroy()
     {
+        UnitManager.OnAllPlayerUnitsDeath -= WinIntructible_OnAnyClick;
         Door.OnFirstTimeDoorOpen -= Door_OnFirstTimeDoorOpen;
         WinIntructible.OnAnyClick -= WinIntructible_OnAnyClick;
     }
+
 
     private void WinIntructible_OnAnyClick(object sender, EventArgs e)
     {

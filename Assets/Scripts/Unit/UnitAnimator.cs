@@ -55,16 +55,6 @@ public class UnitAnimator : MonoBehaviour
         EquipRifle();
     }
 
-    void OnDestroy()
-    {
-        moveAction.OnMoveAnimation -= MoveAction_OnMoveAction;
-        shootAction.OnShootAnimation -= ShootAction_OnShootAnimation;
-        grenadeAction.OnGrenadeActionStart -= GrenadeAction_OnGrenadeActionStart;
-        grenadeAction.OnGrenadeActionEnd -= GrenadeAction_OnGrenadeActionEnd;
-        swordAction.OnSwordActionStart -= SwordAction_OnSwordActionStart;
-        swordAction.OnSwordActionEnd -= SwordAction_OnSwordActionEnd;
-    }
-
     private void GrenadeAction_OnGrenadeActionStart(object sender, EventArgs empty)
     {
         HideAllProps();

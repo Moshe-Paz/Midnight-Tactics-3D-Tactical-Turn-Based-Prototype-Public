@@ -47,8 +47,6 @@ public class GridSystemVisual : MonoBehaviour
         TurnSystem.Instance.OnTrunChange -= TurnSystem_OnTrunChange;
     }
 
-
-
     private void SetGridSystemVisual()
     {
         int width = levelGrid.GetWidth();
@@ -148,7 +146,9 @@ public class GridSystemVisual : MonoBehaviour
     {
         HideAllGridPosition();
 
+
         Unit selectedUnit = unitActionSystem.GetSelectedUnit();
+        if(selectedUnit == null) return;
         GridPosition selectedUnitGridPosition = selectedUnit.GetUnitGridPosition();
         BaseAction selectedAction = unitActionSystem.GetSelectedAction();
 
@@ -212,10 +212,10 @@ public class GridSystemVisual : MonoBehaviour
         {
             HideAllGridPosition();
         }
-        else
-        {
-            UpdateGridVisual();
-        }  
+        // else
+        // {
+        //     UpdateGridVisual();
+        // }  
     }
 
     private Material GetGridVisualTypeMaterial(GridVisualType gridVisualType)

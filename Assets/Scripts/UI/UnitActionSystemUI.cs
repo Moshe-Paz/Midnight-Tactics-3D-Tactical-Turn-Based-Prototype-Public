@@ -11,13 +11,13 @@ public class UnitActionSystemUI : MonoBehaviour
 
     private UnitActionSystem unitActionSystem;
     private List<ActionButtonUI> actionButtonUIList;
-    // private TurnSystem turnSystem;
+    private TurnSystem turnSystem;
 
     void Awake()
     {
         actionButtonUIList = new List<ActionButtonUI>();
         unitActionSystem = UnitActionSystem.Instance;
-        // turnSystem = TurnSystem.Instance;
+        turnSystem = TurnSystem.Instance;
         
     }
 
@@ -29,20 +29,23 @@ public class UnitActionSystemUI : MonoBehaviour
         UpdateActionPoints();
     }
 
-    void OnDestroy()
-    {
-        unitActionSystem.OnSelectedUnitChanged -= UnitActionSystem_OnSelectedUnitChanged;
-        unitActionSystem.OnSelectedActionChanged -= UnitActionSystem_OnSelectedActionChanged;
-        Unit.OnAnyUnitDead -= Unit_OnAnyUnitDead;
-    }
-
     private void SubscribeToEvents()
     {
         unitActionSystem.OnSelectedUnitChanged += UnitActionSystem_OnSelectedUnitChanged;
         unitActionSystem.OnSelectedActionChanged += UnitActionSystem_OnSelectedActionChanged;
         Unit.OnAnyUnitDead += Unit_OnAnyUnitDead;
+        turnSystem.OnTrunChange += TurnSystem_OnTrunChange;
         
     }
+
+    void OnDestroy()
+    {
+        unitActionSystem.OnSelectedUnitChanged -= UnitActionSystem_OnSelectedUnitChanged;
+        unitActionSystem.OnSelectedActionChanged -= UnitActionSystem_OnSelectedActionChanged;
+        Unit.OnAnyUnitDead -= Unit_OnAnyUnitDead;
+        turnSystem.OnTrunChange -= TurnSystem_OnTrunChange;
+    }
+
 
     private void ClearUnitActionUI()
     {
@@ -96,6 +99,11 @@ public class UnitActionSystemUI : MonoBehaviour
             ClearUnitActionUI();
         }
     }
+    private void TurnSystem_OnTrunChange(object sender, EventArgs e)
+    {
+        ClearUnitActionUI();
+    }
+
 
 
     private void UpdateSelectedVisual()

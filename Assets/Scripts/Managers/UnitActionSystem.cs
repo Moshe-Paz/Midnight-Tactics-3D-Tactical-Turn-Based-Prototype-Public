@@ -33,6 +33,12 @@ public class UnitActionSystem : MonoBehaviour
     void Start()
     {
         SetSelectedUnit(selectedUnit);
+        TurnSystem.Instance.OnTrunChange += TurnSystem_OnTrunChange;
+    }
+
+    private void TurnSystem_OnTrunChange(object sender, EventArgs e)
+    {
+        selectedUnit = null;
     }
 
     void Update()

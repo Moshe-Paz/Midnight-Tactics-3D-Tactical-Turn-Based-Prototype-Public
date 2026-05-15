@@ -17,11 +17,6 @@ public class UnitRagdollSpawner : MonoBehaviour
         healthSystem.OnDeathRagdoll += HealthSystem_OnDeathRagdoll;
     }
 
-    void OnDestroy()
-    {
-        healthSystem.OnDeathRagdoll -= HealthSystem_OnDeathRagdoll;
-    }
-
     private void HealthSystem_OnDeathRagdoll(object sender, HealthSystem.OnDeathRagdollEventArgs e)
     {
         if(isSpawn) return;
