@@ -29,14 +29,18 @@ public class UnitActionSystemUI : MonoBehaviour
         UpdateActionPoints();
     }
 
+    void OnDestroy()
+    {
+        unitActionSystem.OnSelectedUnitChanged -= UnitActionSystem_OnSelectedUnitChanged;
+        unitActionSystem.OnSelectedActionChanged -= UnitActionSystem_OnSelectedActionChanged;
+        Unit.OnAnyUnitDead -= Unit_OnAnyUnitDead;
+    }
+
     private void SubscribeToEvents()
     {
         unitActionSystem.OnSelectedUnitChanged += UnitActionSystem_OnSelectedUnitChanged;
         unitActionSystem.OnSelectedActionChanged += UnitActionSystem_OnSelectedActionChanged;
         Unit.OnAnyUnitDead += Unit_OnAnyUnitDead;
-        // unitActionSystem.OnActionStarted += UnitActionSystem_OnActionStarted;  
-        // turnSystem.OnTrunChange += TurnSystem_OnTrunChange;
-        // Unit.OnAnyActionPointsChanged += Unit_OnAnyActionPointsChanged;
         
     }
 
@@ -76,7 +80,6 @@ public class UnitActionSystemUI : MonoBehaviour
     {
         CreateUnitActionButtons();
         UpdateSelectedVisual();
-        //UpdateActionPoints();
     }
 
     private void UnitActionSystem_OnSelectedActionChanged(object sender, EventArgs empty)
@@ -94,10 +97,6 @@ public class UnitActionSystemUI : MonoBehaviour
         }
     }
 
-    // private void UnitActionSystem_OnActionStarted(object sender, EventArgs empty)
-    // {
-    //     UpdateActionPoints();
-    // }
 
     private void UpdateSelectedVisual()
     {
@@ -116,14 +115,5 @@ public class UnitActionSystemUI : MonoBehaviour
         actionPointsTMP.text = "Action Points: " + selectedUnit.GetBaseActionCost(baseAction);
     }
 
-    // private void TurnSystem_OnTrunChange(object sender, EventArgs empty)
-    // {
-    //     UpdateActionPoints();
-    // }
-
-    // private void Unit_OnAnyActionPointsChanged(object sender, EventArgs empty)
-    // {
-    //     UpdateActionPoints();
-    // }
 
 }

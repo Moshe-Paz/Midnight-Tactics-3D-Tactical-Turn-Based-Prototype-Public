@@ -51,6 +51,7 @@ public class Unit : MonoBehaviour
 
         OnAnyUnitSpawned?.Invoke(this, EventArgs.Empty);
     }
+
     public int GetMaxActionPoints()
     {
         return maxAtionPoints;

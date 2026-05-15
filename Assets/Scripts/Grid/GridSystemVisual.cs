@@ -39,6 +39,14 @@ public class GridSystemVisual : MonoBehaviour
         UpdateGridVisual();
     }
 
+    void OnDestroy()
+    {
+        unitActionSystem.OnSelectedActionChanged -= UnitActionSystem_OnSelectedActionChanged;
+        levelGrid.OnUnitMoveChange -= LevelGrid_OnUnitMoveChange;
+        Unit.OnAnyUnitDead -= Unit_OnAnyUnitDead;
+        TurnSystem.Instance.OnTrunChange -= TurnSystem_OnTrunChange;
+    }
+
 
 
     private void SetGridSystemVisual()

@@ -7,13 +7,18 @@ public class CameraManager : MonoBehaviour
     [SerializeField] float cameraHeight = 1.7f;
     [SerializeField] float shoulderOffsetAmount = 0.5f;
 
-
     private void Start()
     {
         BaseAction.OnAnyActionStarted += BaseAction_OnAnyActionStarted;
         BaseAction.OnAnyActionCompleted += BaseAction_OnAnyActionCompleted;
 
         HideActionCamera();
+    }
+
+    void OnDestroy()
+    {
+        BaseAction.OnAnyActionStarted -= BaseAction_OnAnyActionStarted;
+        BaseAction.OnAnyActionCompleted -= BaseAction_OnAnyActionCompleted;
     }
     private void ShowActionCamera()
     {

@@ -9,6 +9,11 @@ public class ActionBusyUI : MonoBehaviour
         HandleBusyVisible(false);
     }
 
+    void OnDestroy()
+    {
+        UnitActionSystem.Instance.OnBusyChange -= UnitActionSystem_OnBusyChange;
+    }
+
     private void HandleBusyVisible(bool isBusy)
     {
         gameObject.SetActive(isBusy);

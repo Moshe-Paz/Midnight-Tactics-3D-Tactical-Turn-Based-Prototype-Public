@@ -1,4 +1,5 @@
 #define USE_NEW_INPUT_SYSTEM
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -20,6 +21,21 @@ public class InputManager : MonoBehaviour
 
         playerInputAction = new PlayerInputAction();
         playerInputAction.Player.Enable();
+    }
+
+    void Start()
+    {
+        WinIntructible.OnAnyClick += WinIntructible_OnAnyClick;
+    }
+
+    void OnDestroy()
+    {
+        WinIntructible.OnAnyClick -= WinIntructible_OnAnyClick;
+    }
+
+    private void WinIntructible_OnAnyClick(object sender, EventArgs e)
+    {
+        playerInputAction.Player.Disable();
     }
 
     public Vector2 GetMouseScreenPosition()

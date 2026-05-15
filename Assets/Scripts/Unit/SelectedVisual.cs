@@ -20,6 +20,7 @@ public class SelectedVisual : MonoBehaviour
         UpdateVisual();
     }
 
+
     private void UnitActionSystem_OnSelectedUnitChanged(object sender, EventArgs empty)
     {
         UpdateVisual();

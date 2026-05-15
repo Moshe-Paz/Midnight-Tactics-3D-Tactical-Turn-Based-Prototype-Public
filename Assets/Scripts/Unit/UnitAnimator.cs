@@ -18,6 +18,9 @@ public class UnitAnimator : MonoBehaviour
     private static readonly int SwordHash = Animator.StringToHash("Sword");
     private Animator animator;
     private ShootAction shootAction;
+    private MoveAction moveAction;
+    private GrenadeAction grenadeAction;
+    private SwordAction swordAction;
 
 
     void Awake()
@@ -25,6 +28,7 @@ public class UnitAnimator : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         if(TryGetComponent<MoveAction>(out MoveAction moveAction))
         {
+            this.moveAction = moveAction;
             moveAction.OnMoveAnimation += MoveAction_OnMoveAction;
         }
         if(TryGetComponent<ShootAction>(out ShootAction shootAction))
@@ -34,11 +38,13 @@ public class UnitAnimator : MonoBehaviour
         }
         if(TryGetComponent<GrenadeAction>(out GrenadeAction grenadeAction))
         {
+            this.grenadeAction = grenadeAction;
             grenadeAction.OnGrenadeActionStart += GrenadeAction_OnGrenadeActionStart;
             grenadeAction.OnGrenadeActionEnd += GrenadeAction_OnGrenadeActionEnd;
         }
         if(TryGetComponent<SwordAction>(out SwordAction swordAction))
         {
+            this.swordAction = swordAction;
             swordAction.OnSwordActionStart += SwordAction_OnSwordActionStart;
             swordAction.OnSwordActionEnd += SwordAction_OnSwordActionEnd;
         }
@@ -47,6 +53,16 @@ public class UnitAnimator : MonoBehaviour
     void Start()
     {
         EquipRifle();
+    }
+
+    void OnDestroy()
+    {
+        moveAction.OnMoveAnimation -= MoveAction_OnMoveAction;
+        shootAction.OnShootAnimation -= ShootAction_OnShootAnimation;
+        grenadeAction.OnGrenadeActionStart -= GrenadeAction_OnGrenadeActionStart;
+        grenadeAction.OnGrenadeActionEnd -= GrenadeAction_OnGrenadeActionEnd;
+        swordAction.OnSwordActionStart -= SwordAction_OnSwordActionStart;
+        swordAction.OnSwordActionEnd -= SwordAction_OnSwordActionEnd;
     }
 
     private void GrenadeAction_OnGrenadeActionStart(object sender, EventArgs empty)

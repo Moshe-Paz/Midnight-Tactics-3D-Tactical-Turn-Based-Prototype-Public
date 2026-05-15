@@ -27,6 +27,11 @@ public class EnemyAI : MonoBehaviour
         turnSystem.OnTrunChange += turnSystem_OnTrunChange;
     }
 
+    void OnDestroy()
+    {
+        turnSystem.OnTrunChange -= turnSystem_OnTrunChange;
+    }
+
     void Update()
     {
         if(turnSystem.IsPlayerTrun()) return;

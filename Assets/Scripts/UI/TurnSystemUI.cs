@@ -21,6 +21,11 @@ public class TurnSystemUI : MonoBehaviour
         UpdateEnemyTurnUI();
         UpdateEndTurnButtonVisibilty();
     }
+
+    void OnDestroy()
+    {
+        turnSystem.OnTrunChange -= TurnSystem_OnTrunChange;
+    }
     private void SetEndTurnButton()
     {
         endTurnButton.onClick.AddListener(() =>

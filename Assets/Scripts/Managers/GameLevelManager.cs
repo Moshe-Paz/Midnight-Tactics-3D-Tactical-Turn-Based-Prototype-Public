@@ -1,11 +1,15 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameLevelManager : MonoBehaviour
 {
     public static GameLevelManager Instance;
     [SerializeField] private List<HideAreaManager> hideAreaManagerList;
+    [SerializeField] string gameOver = "GameOver";
+    private Coroutine gameOverCoroutine;
     private HideAreaManager selectedHideAreaManager;
 
     void Awake()
@@ -26,9 +30,24 @@ public class GameLevelManager : MonoBehaviour
         WinIntructible.OnAnyClick += WinIntructible_OnAnyClick;
     }
 
+    void OnDestroy()
+    {
+        Door.OnFirstTimeDoorOpen -= Door_OnFirstTimeDoorOpen;
+        WinIntructible.OnAnyClick -= WinIntructible_OnAnyClick;
+    }
+
     private void WinIntructible_OnAnyClick(object sender, EventArgs e)
     {
-        print("Level Complete");
+        if(gameOverCoroutine == null)
+        {
+            gameOverCoroutine = StartCoroutine(GameOverIE());
+        }
+    }
+
+    IEnumerator GameOverIE()
+    {
+        yield return new WaitForSeconds(1f);
+        SceneManager.LoadScene(gameOver);
     }
 
     public void AddHideAreaToList(HideAreaManager hideAreaManager)
