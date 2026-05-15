@@ -7,7 +7,7 @@ public abstract class BaseAction : MonoBehaviour
     protected bool isActive;
     protected Unit unit;
     protected Action onActionComplete;
-    protected String actionName;
+    protected string actionName;
     protected int actionPointsCost;
 
     public static event EventHandler OnAnyActionStarted;
@@ -19,7 +19,7 @@ public abstract class BaseAction : MonoBehaviour
         InitializeAwakeActionData();
     }
 
-    public String GetActionName() => actionName;
+    public string GetActionName() => actionName;
     public int GetActionPointsCost() => actionPointsCost;
     public Unit GetUnit() => unit;
     public virtual bool IsValidActionGridPosition(GridPosition gridPosition)
