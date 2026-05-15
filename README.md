@@ -39,8 +39,4 @@ This project was developed while following Code Monkey’s Turn-Based Strategy c
 
 ## Play
 
-Playable demo: [Add Link]
-
-## Video
-
-Gameplay showcase: [Add Link]
+Playable demo: https://scarecrew.itch.io/midnight-tactics
