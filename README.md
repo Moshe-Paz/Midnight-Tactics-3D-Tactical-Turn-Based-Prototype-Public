@@ -2,7 +2,7 @@
 
 A 3D grid-based turn-based strategy game inspired by tactical games such as XCOM, built in Unity 6 using C#.
 
-This project was developed while following Code Monkey’s Turn-Based Strategy course and later expanded with additional mechanics, gameplay systems, and architectural improvements.
+This project was developed while following Code Monkey’s Turn-Based Strategy course and was later expanded to include additional mechanics, gameplay systems, and architectural improvements.
 
 ## Features
 
@@ -21,6 +21,7 @@ This project was developed while following Code Monkey’s Turn-Based Strategy c
 * Tactical camera controls
 * Interactive level objective system
 * Pathfinding system
+* Support multi-floor grid
 
 ## Technical Highlights
 
